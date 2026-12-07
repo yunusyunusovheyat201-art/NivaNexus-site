@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NivaNexus Bot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182238 0%, #0b0f17 65%);
+      color: #f3f6fc;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    .hero {
+      background: rgba(20, 27, 41, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 138, 0.14);
+      color: #38ef9d;
+      border: 1px solid rgba(56, 239, 157, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .about {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #c7d2e5;
+      font-size: 1.02rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-support {
+      background: #25334d;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-invite {
+      background: #00c878;
+      color: #07130d;
+    }
+
+    .btn-commands {
+      background: #ff3b5c;
+      color: #ffffff;
+    }
+
+    .commands-section {
+      margin-top: 32px;
+      background: rgba(20, 27, 41, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .commands-section h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .commands-sub {
+      color: #9fb0cc;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .cmd-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .cmd-item {
+      background: rgba(11, 15, 23, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cmd-name {
+      display: inline-block;
+      background: rgba(255, 59, 92, 0.16);
+      color: #ff758d;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cmd-desc {
+      color: #d6dfef;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: #7c8ca8;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Güvenilir Moderasyon &amp; Topluluk Botu</div>
+      <h1>NivaNexus Bot</h1>
+      <p class="about">
+        NivaNexus Bot, sunucular için hızlı, düzenli ve kullanımı kolay bir moderasyon botudur.
+        Küfür engelleme, selamlaşma, kullanıcı ve sunucu bilgileri, eğlence komutları ve canlı durum takibiyle
+        sunucularda olumlu ve düzenli bir ortam oluşturmaya yardımcı olur.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-support" href="https://discord.new/nUxJE3y4K8fS" target="_blank" rel="noopener noreferrer">
+          Destek sunucusu
+        </a>
+        <a
+          class="btn btn-invite"
+          href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Botu sunucuna ekle
+        </a>
+        <button class="btn btn-commands" type="button" onclick="komutlaraGit()">
+          Komutları öğren
+        </button>
+      </div>
+    </section>
+
+    <section id="komutlar" class="commands-section">
+      <h2>Herkese Açık Komutlar</h2>
+      <p class="commands-sub">Ön ek (Prefix): <strong>.</strong> — Yalnızca genel kullanıma açık komutlar listelenmiştir.</p>
+
+      <ul class="cmd-list">
+        <li class="cmd-item">
+          <div class="cmd-name">.yardım</div>
+          <div class="cmd-desc">Yardım menüsünü gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.moderasyon</div>
+          <div class="cmd-desc">Moderasyon komutlarını listeler.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.eğlence</div>
+          <div class="cmd-desc">Eğlence komutlarını listeler.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.ping</div>
+          <div class="cmd-desc">Botun gecikme süresini (ms) gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.salam / .selam</div>
+          <div class="cmd-desc">Kullanıcıya selam verir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">sa</div>
+          <div class="cmd-desc">SA-AS sistemi açıksa selam mesajına yanıt verir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.kullanıcı / .userinfo</div>
+          <div class="cmd-desc">Etiketlenen kişinin veya kendi kullanıcı bilgilerini gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.sunucu / .istatistikler</div>
+          <div class="cmd-desc">Sunucu istatistiklerini ve bilgilerini gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.swlogo / .logo</div>
+          <div class="cmd-desc">Sunucunun logosunu gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.sil &lt;1-100&gt;</div>
+          <div class="cmd-desc">Belirtilen sayıda mesajı toplu siler.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.kick @kullanıcı</div>
+          <div class="cmd-desc">Etiketlenen kullanıcıyı sunucudan atar.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.ban @kullanıcı</div>
+          <div class="cmd-desc">Etiketlenen kullanıcıyı sunucudan yasaklar.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.küfür-aç / .küfür-kapa</div>
+          <div class="cmd-desc">Küfür engel sistemini açar veya kapatır.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.sa-as aç/kapa</div>
+          <div class="cmd-desc">SA-AS sistemini açar veya kapatır.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.zar</div>
+          <div class="cmd-desc">1 ile 6 arasında rastgele zar atar.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.şans</div>
+          <div class="cmd-desc">Rastgele şans oranını gösterir.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.espri</div>
+          <div class="cmd-desc">Rastgele bir espri paylaşır.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.botekle</div>
+          <div class="cmd-desc">Botu sunucuya ekleme bağlantısını paylaşır.</div>
+        </li>
+        <li class="cmd-item">
+          <div class="cmd-name">.aktivlik</div>
+          <div class="cmd-desc">Botun canlı durum ve ping bilgisini gösterir.</div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>NivaNexus Bot • Moderasyon ve Sunucu Yardımcı Sistemi</footer>
+  </main>
+
+  <script>
+    function komutlaraGit() {
+      const bolum = document.getElementById("komutlar");
+      if (bolum) {
+        bolum.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+</body>
+</html>
