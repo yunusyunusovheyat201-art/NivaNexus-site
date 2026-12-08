@@ -380,11 +380,10 @@
       overflow-x: auto;
     }
 
-    /* Admin Modal & Dashboard */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 18, 0.78);
+      background: rgba(3, 8, 18, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -399,12 +398,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: #0e1a2f;
-      border: 1px solid rgba(255, 77, 109, 0.35);
+      border: 1px solid rgba(255, 77, 109, 0.4);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
     .modal-head {
@@ -479,8 +480,8 @@
 
     .admin-stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -488,19 +489,79 @@
       background: #08101e;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
     }
 
     .admin-metric-label {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-bottom: 4px;
     }
 
     .admin-metric-val {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--ice);
+    }
+
+    .log-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .log-list {
+      background: #08101e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .log-item {
+      background: rgba(18, 32, 58, 0.7);
+      border: 1px solid rgba(145, 213, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .tag-in {
+      color: var(--pine);
+    }
+
+    .tag-out {
+      color: #ff6b81;
+    }
+
+    .log-sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .db-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .admin-actions {
@@ -618,24 +679,32 @@
       <div id="adminDashboard" style="display: none;">
         <div class="admin-stats-grid">
           <div class="admin-metric">
-            <div class="admin-metric-label">Siteye Giriş Sayısı</div>
+            <div class="admin-metric-label">Toplam Giriş</div>
             <div class="admin-metric-val" id="metricVisits">0</div>
           </div>
           <div class="admin-metric">
-            <div class="admin-metric-label">Toplam Geçirilen Süre</div>
+            <div class="admin-metric-label">Şu An İçeride</div>
+            <div class="admin-metric-val" id="metricActiveNow">0</div>
+          </div>
+          <div class="admin-metric">
+            <div class="admin-metric-label">Toplam Süre</div>
             <div class="admin-metric-val" id="metricTotalTime">0sn</div>
           </div>
           <div class="admin-metric">
-            <div class="admin-metric-label">Bu Oturum Süresi</div>
-            <div class="admin-metric-val" id="metricSessionTime">0sn</div>
-          </div>
-          <div class="admin-metric">
-            <div class="admin-metric-label">Giriş Başına Ort. Süre</div>
+            <div class="admin-metric-label">Ort. Kalma Süresi</div>
             <div class="admin-metric-val" id="metricAvgTime">0sn</div>
           </div>
         </div>
+
+        <div class="log-section-title">📋 Girenler & Çıkanlar Hareket Geçmişi</div>
+        <div class="log-list" id="visitorLogList">
+          <div class="log-sub">Kayıtlar yükleniyor...</div>
+        </div>
+
+        <div class="db-note" id="dbStatusText">Veritabanı durumu kontrol ediliyor...</div>
         <div class="admin-actions">
-          <button class="secondary-action" id="resetStatsBtn" type="button">Sayaçları Sıfırla</button>
+          <button class="secondary-action" id="refreshStatsBtn" type="button">Yenile</button>
+          <button class="secondary-action" id="resetStatsBtn" type="button">Kayıtları Sıfırla</button>
           <button class="secondary-action" id="logoutAdminBtn" type="button">Çıkış Yap</button>
         </div>
       </div>
@@ -645,6 +714,7 @@
   <script>
     const commands = [
       { name: ".ai", cat: "genel", desc: "Yapay zekâ ile sohbet eder. Ağır/kod isteklerinde onay butonuna basarak devam edebilirsin.", usage: ".ai Bugün nasıl bir plan yapmalıyım?" },
+      { name: ".davetlink", cat: "genel", desc: "Destek sunucusuna 1 kişi çekip limitsiz AI almak için özel davet linki üretir.", usage: ".davetlink" },
       { name: ".afk", cat: "genel", desc: "AFK moduna geçer, etiketlendiğinde sebep ve süreyi bildirir.", usage: ".afk Ders çalışıyorum" },
       { name: ".pp / .avatar", cat: "genel", desc: "Kullanıcının avatarını yüksek çözünürlükte gösterir ve açma/indirme butonu sunar.", usage: ".pp @kişi" },
       { name: ".banner", cat: "genel", desc: "Kullanıcının profil bannerını gösterir.", usage: ".banner @kişi" },
@@ -745,30 +815,35 @@
 
     render();
 
-    // Site Giriş & Geçirilen Süre Takibi
-    const STORAGE_KEY = "nivanexus_site_analytics_v1";
+    // Gerçek Veritabanı (Firebase Realtime Database) + Giren / Çıkan Takibi
+    const FIREBASE_DB_URL = "https://nivanexus-panel-default-rtdb.firebaseio.com";
+    const BASE_URL = FIREBASE_DB_URL.replace(/\/+$/, "");
+    const SUMMARY_URL = `${BASE_URL}/nivanexus_live/summary.json`;
+    const SESSIONS_URL = `${BASE_URL}/nivanexus_live/sessions.json`;
+
     const ADMIN_USER = "nivanexusmasterskuur";
     const ADMIN_PASS = "nivanexusms230";
 
-    function loadAnalytics() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return {
-          visits: Number(parsed?.visits) || 0,
-          totalSeconds: Number(parsed?.totalSeconds) || 0
-        };
-      } catch {
-        return { visits: 0, totalSeconds: 0 };
+    const visitorId = (() => {
+      const key = "nvx_visitor_id";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = `Ziyaretci-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+        localStorage.setItem(key, id);
       }
-    }
+      return id;
+    })();
 
-    let analytics = loadAnalytics();
-    analytics.visits += 1;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
+    const sessionId = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sessionUrl = `${BASE_URL}/nivanexus_live/sessions/${sessionId}.json`;
 
+    let dbConnected = Boolean(FIREBASE_DB_URL);
+    let summaryData = { visits: 0, totalSeconds: 0 };
+    let sessionsMap = {};
     let sessionSeconds = 0;
+    let unsyncedSeconds = 0;
     let isLoggedIn = false;
+    let hasLeft = false;
 
     function formatDuration(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -780,21 +855,230 @@
       return `${sn}sn`;
     }
 
-    function updateDashboardUI() {
-      if (!isLoggedIn) return;
-      document.getElementById("metricVisits").textContent = String(analytics.visits);
-      document.getElementById("metricTotalTime").textContent = formatDuration(analytics.totalSeconds);
-      document.getElementById("metricSessionTime").textContent = formatDuration(sessionSeconds);
-      const avg = analytics.visits > 0 ? Math.round(analytics.totalSeconds / analytics.visits) : 0;
-      document.getElementById("metricAvgTime").textContent = formatDuration(avg);
+    function formatTime(ts) {
+      if (!ts) return "-";
+      return new Date(ts).toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
     }
 
-    setInterval(() => {
+    function getPlatformLabel() {
+      const ua = navigator.userAgent || "";
+      if (/Android/i.test(ua)) return "Android";
+      if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+      if (/Windows/i.test(ua)) return "Windows";
+      if (/Mac/i.test(ua)) return "macOS";
+      return "Tarayıcı";
+    }
+
+    function renderLogs() {
+      const logList = document.getElementById("visitorLogList");
+      const items = Object.values(sessionsMap || {})
+        .filter((item) => item && typeof item === "object")
+        .sort((a, b) => (b.enteredAt || 0) - (a.enteredAt || 0))
+        .slice(0, 30);
+
+      if (!dbConnected) {
+        logList.innerHTML = '<div class="log-sub">Veritabanı bağlantısı kurulamadı.</div>';
+        return;
+      }
+
+      if (items.length === 0) {
+        logList.innerHTML = '<div class="log-sub">Henüz giriş/çıkış kaydı bulunmuyor.</div>';
+        return;
+      }
+
+      logList.innerHTML = items
+        .map((it) => {
+          const aktifMi = it.status === "girdi" && !it.leftAt;
+          const durumEtiket = aktifMi
+            ? '<span class="tag-in">🟢 GİRDİ (Aktif)</span>'
+            : '<span class="tag-out">🔴 ÇIKTI</span>';
+          const cikisBilgi = it.leftAt ? `Çıkış: ${formatTime(it.leftAt)}` : "Çıkış: Henüz çıkmadı";
+          return `
+            <div class="log-item">
+              <div class="log-top">
+                <span>${it.visitorId || "Ziyaretçi"} • ${it.platform || "Cihaz"}</span>
+                ${durumEtiket}
+              </div>
+              <div class="log-sub">
+                Giriş: ${formatTime(it.enteredAt)} • ${cikisBilgi} • Süre: ${formatDuration(it.durationSeconds || 0)}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function updateDashboardUI() {
+      if (!isLoggedIn) return;
+      const allSessions = Object.values(sessionsMap || {}).filter((x) => x && typeof x === "object");
+      const activeCount = allSessions.filter((x) => x.status === "girdi" && !x.leftAt).length;
+
+      document.getElementById("metricVisits").textContent = String(summaryData.visits || 0);
+      document.getElementById("metricActiveNow").textContent = String(activeCount);
+      document.getElementById("metricTotalTime").textContent = formatDuration(summaryData.totalSeconds || 0);
+      const avg = summaryData.visits > 0 ? Math.round((summaryData.totalSeconds || 0) / summaryData.visits) : 0;
+      document.getElementById("metricAvgTime").textContent = formatDuration(avg);
+      document.getElementById("dbStatusText").textContent = dbConnected
+        ? "🟢 Gerçek veritabanına bağlı (nivanexus-panel-default-rtdb)."
+        : "⚠️ Veritabanı bağlantısı doğrulanamadı.";
+      renderLogs();
+    }
+
+    async function fetchAllDb() {
+      if (!dbConnected) return;
+      const [sumRes, sesRes] = await Promise.all([
+        fetch(SUMMARY_URL, { cache: "no-store" }),
+        fetch(SESSIONS_URL, { cache: "no-store" })
+      ]);
+      if (sumRes.ok) {
+        const s = await sumRes.json();
+        summaryData = {
+          visits: Number(s?.visits) || 0,
+          totalSeconds: Number(s?.totalSeconds) || 0
+        };
+      }
+      if (sesRes.ok) {
+        const m = await sesRes.json();
+        sessionsMap = m && typeof m === "object" ? m : {};
+      }
+    }
+
+    async function saveSummary(nextSum) {
+      if (!dbConnected) return;
+      await fetch(SUMMARY_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          visits: Math.max(0, Math.floor(nextSum.visits)),
+          totalSeconds: Math.max(0, Math.floor(nextSum.totalSeconds)),
+          updatedAt: Date.now()
+        })
+      });
+    }
+
+    async function saveSession(payload, keepalive = false) {
+      if (!dbConnected) return;
+      await fetch(sessionUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        keepalive,
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    const enteredAt = Date.now();
+
+    async function initVisit() {
+      if (!dbConnected) return;
+      try {
+        await fetchAllDb();
+        summaryData = {
+          visits: (summaryData.visits || 0) + 1,
+          totalSeconds: summaryData.totalSeconds || 0
+        };
+        await saveSummary(summaryData);
+        const sessionObj = {
+          sessionId,
+          visitorId,
+          platform: getPlatformLabel(),
+          status: "girdi",
+          enteredAt,
+          leftAt: null,
+          durationSeconds: 0
+        };
+        sessionsMap[sessionId] = sessionObj;
+        await saveSession(sessionObj, false);
+        updateDashboardUI();
+      } catch {
+        dbConnected = false;
+        updateDashboardUI();
+      }
+    }
+
+    function markLeave(keepalive = true) {
+      if (!dbConnected || hasLeft) return;
+      hasLeft = true;
+      const now = Date.now();
+      const totalSec = Math.max(sessionSeconds, Math.floor((now - enteredAt) / 1000));
+      const leftObj = {
+        sessionId,
+        visitorId,
+        platform: getPlatformLabel(),
+        status: "cikti",
+        enteredAt,
+        leftAt: now,
+        durationSeconds: totalSec
+      };
+      sessionsMap[sessionId] = leftObj;
+      saveSession(leftObj, keepalive);
+    }
+
+    window.addEventListener("pagehide", () => markLeave(true));
+    window.addEventListener("beforeunload", () => markLeave(true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        markLeave(true);
+      } else if (document.visibilityState === "visible" && hasLeft && dbConnected) {
+        hasLeft = false;
+        const activeObj = {
+          sessionId,
+          visitorId,
+          platform: getPlatformLabel(),
+          status: "girdi",
+          enteredAt: sessionsMap[sessionId]?.enteredAt || enteredAt,
+          leftAt: null,
+          durationSeconds: sessionSeconds
+        };
+        sessionsMap[sessionId] = activeObj;
+        saveSession(activeObj, false);
+      }
+    });
+
+    setInterval(async () => {
       sessionSeconds += 1;
-      analytics.totalSeconds += 1;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
+      unsyncedSeconds += 1;
+      summaryData.totalSeconds = (summaryData.totalSeconds || 0) + 1;
+      if (sessionsMap[sessionId]) {
+        sessionsMap[sessionId].durationSeconds = sessionSeconds;
+      }
       updateDashboardUI();
+
+      if (!dbConnected || unsyncedSeconds < 5) return;
+      const delta = unsyncedSeconds;
+      unsyncedSeconds = 0;
+
+      try {
+        await fetchAllDb();
+        summaryData = {
+          visits: Math.max(summaryData.visits || 0, 1),
+          totalSeconds: (summaryData.totalSeconds || 0) + delta
+        };
+        await saveSummary(summaryData);
+        if (!hasLeft) {
+          await saveSession(
+            {
+              sessionId,
+              visitorId,
+              platform: getPlatformLabel(),
+              status: "girdi",
+              enteredAt,
+              leftAt: null,
+              durationSeconds: sessionSeconds
+            },
+            false
+          );
+        }
+        updateDashboardUI();
+      } catch {}
     }, 1000);
+
+    initVisit();
 
     const adminModal = document.getElementById("adminModal");
     const openAdminBtn = document.getElementById("openAdminBtn");
@@ -807,7 +1091,7 @@
     function showPanelState() {
       loginError.textContent = "";
       if (isLoggedIn) {
-        modalTitle.textContent = "📊 Admin İstatistik Paneli";
+        modalTitle.textContent = "📊 Admin İstatistik & Giriş/Çıkış Paneli";
         adminLoginForm.style.display = "none";
         adminDashboard.style.display = "block";
         updateDashboardUI();
@@ -818,10 +1102,16 @@
       }
     }
 
-    openAdminBtn.addEventListener("click", () => {
+    openAdminBtn.addEventListener("click", async () => {
       showPanelState();
       adminModal.classList.add("open");
       adminModal.setAttribute("aria-hidden", "false");
+      if (isLoggedIn && dbConnected) {
+        try {
+          await fetchAllDb();
+          updateDashboardUI();
+        } catch {}
+      }
     });
 
     closeAdminBtn.addEventListener("click", () => {
@@ -836,7 +1126,7 @@
       }
     });
 
-    adminLoginForm.addEventListener("submit", (e) => {
+    adminLoginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const u = document.getElementById("adminUser").value.trim();
       const p = document.getElementById("adminPass").value;
@@ -844,21 +1134,53 @@
         isLoggedIn = true;
         document.getElementById("adminUser").value = "";
         document.getElementById("adminPass").value = "";
+        if (dbConnected) {
+          try {
+            await fetchAllDb();
+          } catch {}
+        }
         showPanelState();
       } else {
         loginError.textContent = "Kullanıcı adı veya şifre hatalı.";
       }
     });
 
+    document.getElementById("refreshStatsBtn").addEventListener("click", async () => {
+      if (!dbConnected) return;
+      try {
+        await fetchAllDb();
+        updateDashboardUI();
+      } catch {}
+    });
+
+    document.getElementById("resetStatsBtn").addEventListener("click", async () => {
+      summaryData = { visits: 1, totalSeconds: sessionSeconds };
+      sessionsMap = {
+        [sessionId]: {
+          sessionId,
+          visitorId,
+          platform: getPlatformLabel(),
+          status: "girdi",
+          enteredAt,
+          leftAt: null,
+          durationSeconds: sessionSeconds
+        }
+      };
+      unsyncedSeconds = 0;
+      if (dbConnected) {
+        await saveSummary(summaryData);
+        await fetch(SESSIONS_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(sessionsMap)
+        }).catch(() => {});
+      }
+      updateDashboardUI();
+    });
+
     document.getElementById("logoutAdminBtn").addEventListener("click", () => {
       isLoggedIn = false;
       showPanelState();
-    });
-
-    document.getElementById("resetStatsBtn").addEventListener("click", () => {
-      analytics = { visits: 1, totalSeconds: sessionSeconds };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
-      updateDashboardUI();
     });
 
     // Kar Yağışı Efekti
