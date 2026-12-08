@@ -17,6 +17,8 @@
       --ice: #6be0ff;
       --gold: #ffd166;
       --crimson: #ff4d6d;
+      --admin-red: #e6243b;
+      --admin-red-2: #ff3b52;
       --pine: #19d39a;
     }
 
@@ -73,7 +75,33 @@
       z-index: 2;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 18px 72px;
+      padding: 20px 18px 72px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .admin-btn {
+      background: linear-gradient(135deg, var(--admin-red), var(--admin-red-2));
+      color: #ffffff;
+      border: 1px solid rgba(255, 130, 145, 0.55);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(230, 36, 59, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .admin-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(255, 59, 82, 0.6);
     }
 
     .hero {
@@ -352,6 +380,147 @@
       overflow-x: auto;
     }
 
+    /* Admin Modal & Dashboard */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #0e1a2f;
+      border: 1px solid rgba(255, 77, 109, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ff6b81;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-input {
+      width: 100%;
+      background: #08101e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--admin-red-2);
+    }
+
+    .error-msg {
+      color: #ff6b81;
+      font-size: 13px;
+      margin-bottom: 12px;
+      min-height: 18px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--admin-red), var(--admin-red-2));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .admin-metric {
+      background: #08101e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .admin-metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .admin-metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ice);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .secondary-action {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     footer {
       margin-top: 44px;
       text-align: center;
@@ -365,6 +534,10 @@
   <canvas id="snowCanvas"></canvas>
 
   <div class="container">
+    <div class="top-bar">
+      <button class="admin-btn" id="openAdminBtn" type="button">🔴 Admin Panel Gir</button>
+    </div>
+
     <section class="hero">
       <div class="ny-pill">❄️ YENİ YIL ÖZEL • KAR TEMALI SÜRÜM • PREFIX: .</div>
       <h1>NivaNexus • Kış & Yeni Yıl Komut Merkezi</h1>
@@ -419,6 +592,54 @@
     <footer>
       ❄️ Mutlu Yıllar • NivaNexus Güncel Komut Merkezi — nivanexus.vercel.app
     </footer>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">🛡️ Admin Panel Girişi</div>
+        <button class="close-btn" id="closeAdminBtn" type="button">✕</button>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminUser">Kullanıcı Adı</label>
+          <input class="form-input" id="adminUser" type="text" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPass">Şifre</label>
+          <input class="form-input" id="adminPass" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="error-msg" id="loginError"></div>
+        <button class="submit-btn" type="submit">Panele Gir</button>
+      </form>
+
+      <div id="adminDashboard" style="display: none;">
+        <div class="admin-stats-grid">
+          <div class="admin-metric">
+            <div class="admin-metric-label">Siteye Giriş Sayısı</div>
+            <div class="admin-metric-val" id="metricVisits">0</div>
+          </div>
+          <div class="admin-metric">
+            <div class="admin-metric-label">Toplam Geçirilen Süre</div>
+            <div class="admin-metric-val" id="metricTotalTime">0sn</div>
+          </div>
+          <div class="admin-metric">
+            <div class="admin-metric-label">Bu Oturum Süresi</div>
+            <div class="admin-metric-val" id="metricSessionTime">0sn</div>
+          </div>
+          <div class="admin-metric">
+            <div class="admin-metric-label">Giriş Başına Ort. Süre</div>
+            <div class="admin-metric-val" id="metricAvgTime">0sn</div>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="secondary-action" id="resetStatsBtn" type="button">Sayaçları Sıfırla</button>
+          <button class="secondary-action" id="logoutAdminBtn" type="button">Çıkış Yap</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -524,6 +745,123 @@
 
     render();
 
+    // Site Giriş & Geçirilen Süre Takibi
+    const STORAGE_KEY = "nivanexus_site_analytics_v1";
+    const ADMIN_USER = "nivanexusmasterskuur";
+    const ADMIN_PASS = "nivanexusms230";
+
+    function loadAnalytics() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return {
+          visits: Number(parsed?.visits) || 0,
+          totalSeconds: Number(parsed?.totalSeconds) || 0
+        };
+      } catch {
+        return { visits: 0, totalSeconds: 0 };
+      }
+    }
+
+    let analytics = loadAnalytics();
+    analytics.visits += 1;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
+
+    let sessionSeconds = 0;
+    let isLoggedIn = false;
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const saat = Math.floor(s / 3600);
+      const dk = Math.floor((s % 3600) / 60);
+      const sn = s % 60;
+      if (saat > 0) return `${saat}sa ${dk}dk ${sn}sn`;
+      if (dk > 0) return `${dk}dk ${sn}sn`;
+      return `${sn}sn`;
+    }
+
+    function updateDashboardUI() {
+      if (!isLoggedIn) return;
+      document.getElementById("metricVisits").textContent = String(analytics.visits);
+      document.getElementById("metricTotalTime").textContent = formatDuration(analytics.totalSeconds);
+      document.getElementById("metricSessionTime").textContent = formatDuration(sessionSeconds);
+      const avg = analytics.visits > 0 ? Math.round(analytics.totalSeconds / analytics.visits) : 0;
+      document.getElementById("metricAvgTime").textContent = formatDuration(avg);
+    }
+
+    setInterval(() => {
+      sessionSeconds += 1;
+      analytics.totalSeconds += 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
+      updateDashboardUI();
+    }, 1000);
+
+    const adminModal = document.getElementById("adminModal");
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const modalTitle = document.getElementById("modalTitle");
+    const loginError = document.getElementById("loginError");
+
+    function showPanelState() {
+      loginError.textContent = "";
+      if (isLoggedIn) {
+        modalTitle.textContent = "📊 Admin İstatistik Paneli";
+        adminLoginForm.style.display = "none";
+        adminDashboard.style.display = "block";
+        updateDashboardUI();
+      } else {
+        modalTitle.textContent = "🛡️ Admin Panel Girişi";
+        adminLoginForm.style.display = "block";
+        adminDashboard.style.display = "none";
+      }
+    }
+
+    openAdminBtn.addEventListener("click", () => {
+      showPanelState();
+      adminModal.classList.add("open");
+      adminModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeAdminBtn.addEventListener("click", () => {
+      adminModal.classList.remove("open");
+      adminModal.setAttribute("aria-hidden", "true");
+    });
+
+    adminModal.addEventListener("click", (e) => {
+      if (e.target === adminModal) {
+        adminModal.classList.remove("open");
+        adminModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    adminLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("adminUser").value.trim();
+      const p = document.getElementById("adminPass").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isLoggedIn = true;
+        document.getElementById("adminUser").value = "";
+        document.getElementById("adminPass").value = "";
+        showPanelState();
+      } else {
+        loginError.textContent = "Kullanıcı adı veya şifre hatalı.";
+      }
+    });
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      isLoggedIn = false;
+      showPanelState();
+    });
+
+    document.getElementById("resetStatsBtn").addEventListener("click", () => {
+      analytics = { visits: 1, totalSeconds: sessionSeconds };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(analytics));
+      updateDashboardUI();
+    });
+
+    // Kar Yağışı Efekti
     const canvas = document.getElementById("snowCanvas");
     const ctx = canvas.getContext("2d");
     let flakes = [];
