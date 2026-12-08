@@ -3,351 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NivaNexus • Discord Bot & Sunucu Yönetim Merkezi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>NivaNexus • Discord Botu & Komut Rehberi</title>
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --bg-card-hover: rgba(23, 35, 62, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-cyan: #38bdf8;
-      --accent-purple: #a855f7;
-      --accent-pink: #f43f5e;
-      --accent-green: #22c55e;
-      --accent-amber: #f59e0b;
+      --bg: #090b10;
+      --card: #111622;
+      --card-2: #161d2d;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #9aa6bd;
+      --accent: #5865f2;
+      --accent-2: #00d49a;
+      --danger: #ff4757;
+      --warn: #ffa502;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 35%),
-                  radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.18), transparent 40%),
-                  radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.12), transparent 45%),
-                  var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
+      background: radial-gradient(circle at top, #151c30 0%, var(--bg) 55%);
+      color: var(--text);
       line-height: 1.6;
-    }
-
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .flake {
-      position: absolute;
-      top: -12px;
-      color: rgba(255, 255, 255, 0.75);
-      user-select: none;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translateY(-10px) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(105vh) translateX(35px) rotate(360deg);
-        opacity: 0;
-      }
+      min-height: 100vh;
     }
 
     .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.72);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-      font-size: 1.1rem;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.32);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--border-glow);
-      background: rgba(56, 189, 248, 0.08);
+      padding: 28px 18px 64px;
     }
 
     .hero {
-      padding: 72px 0 46px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      margin-bottom: 20px;
-    }
-
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      box-shadow: 0 0 10px var(--accent-green);
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 16px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #fb7185);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 28px;
-      color: var(--text-muted);
-      font-size: 1.03rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 42px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 64px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(0, 212, 154, 0.1));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      backdrop-filter: blur(12px);
-      text-align: left;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .stat-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-3px);
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .stat-sub {
-      font-size: 0.78rem;
-      color: #7dd3fc;
-      margin-top: 4px;
-    }
-
-    section {
-      padding: 36px 0;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
+      border-radius: 20px;
+      padding: 32px 24px;
       margin-bottom: 24px;
     }
 
-    .section-title {
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-top: 4px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-      transition: all 0.22s ease;
-    }
-
-    .feature-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-glow);
-      transform: translateY(-3px);
-    }
-
-    .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      background: rgba(56, 189, 248, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .feature-card h3 {
-      font-size: 1.05rem;
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 154, 0.15);
+      color: var(--accent-2);
+      border: 1px solid rgba(0, 212, 154, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
+    h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card-2);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .btn-success {
+      background: #0b8764;
+      border-color: transparent;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
     }
 
     .toolbar {
@@ -359,354 +137,267 @@
       margin-bottom: 18px;
     }
 
-    .filter-tabs {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .tab-btn {
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.18s;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .tab-btn:hover,
-    .tab-btn.active {
+    .tab.active {
+      background: var(--accent);
       color: #fff;
-      border-color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.18);
+      border-color: transparent;
     }
 
-    .search-input {
-      min-width: 240px;
-      padding: 9px 14px;
-      border-radius: 10px;
+    .search {
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      min-width: 220px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--accent-cyan);
+    .search:focus {
+      border-color: var(--accent);
     }
 
-    .cmd-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
     }
 
     .cmd-card {
-      background: var(--bg-card);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .cmd-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-2px);
+      gap: 8px;
     }
 
     .cmd-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
 
-    .cmd-code {
+    .cmd-name {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
+      background: rgba(88, 101, 242, 0.16);
+      color: #b7beff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      padding: 3px 8px;
-      border-radius: 7px;
     }
 
-    .cmd-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
+    .cmd-cat {
+      font-size: 11px;
+      color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.6px;
     }
-
-    .tag-mod { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
-    .tag-gen { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    .tag-fun { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .tag-srv { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
-    .tag-own { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
 
     .cmd-desc {
-      color: var(--text-muted);
-      font-size: 0.87rem;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .cmd-usage {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent-2);
+      background: rgba(0, 212, 154, 0.08);
+      padding: 7px 10px;
+      border-radius: 8px;
+      overflow-x: auto;
     }
 
     footer {
-      margin-top: 56px;
-      padding: 28px 0 38px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="snow-layer" id="snowLayer"></div>
-
-  <header>
-    <div class="container nav-wrap">
-      <a class="brand" href="#">
-        <span class="brand-badge">❄️</span>
-        <span>NivaNexus</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#komutlar">Komutlar</a>
-        <a href="#durum">Aktiflik</a>
-      </nav>
-      <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
-         href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663">
-        Botu Ekle
-      </a>
-    </div>
-  </header>
-
-  <main class="container">
+  <div class="container">
     <section class="hero">
-      <div class="pill">
-        <span class="dot-live"></span>
-        <span>Kış & Yeni Yıl Sürümü • Sistem Aktif</span>
-      </div>
-      <h1>
-        Sunucunu Tek Merkezden<br />
-        <span class="gradient-text">Güçlü ve Akıcı Yönet</span>
-      </h1>
+      <div class="badge">GÜNCEL SÜRÜM • PREFIX: .</div>
+      <h1>NivaNexus Discord Botu</h1>
       <p>
-        NivaNexus; gelişmiş moderasyon, çekiliş, AFK, özel durum/tag rolleri, ticket paneli,
-        canlı aktiflik takibi ve eğlence oyunlarını tek bir hızlı Discord botunda birleştirir.
+        Yapay zekâ asistanı, moderasyon, eğlence oyunları, canlı aktiflik takibi, destek ticket sistemi ve bot sahibi kontrol panelleriyle sunucunu güçlendir.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
-           href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663">
-          🚀 Sunucuna Davet Et
-        </a>
-        <a class="btn btn-ghost" href="#komutlar">📜 Tüm Komutları Gör</a>
-      </div>
-
-      <div class="stats-grid" id="durum">
-        <div class="stat-card">
-          <div class="stat-label">Bot Durumu</div>
-          <div class="stat-value" style="color: var(--accent-green);">Aktif</div>
-          <div class="stat-sub">7/24 Kesintisiz Çalışma</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Komut Ön Eki</div>
-          <div class="stat-value">. (Nokta)</div>
-          <div class="stat-sub">Butonlu Yardım Menüsü Aktif</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Eğlence & Oyun</div>
-          <div class="stat-value">3 Tahmin Hakkı</div>
-          <div class="stat-sub">.sayıtut, .zar, .şans, .espri</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Resmi Web Adresi</div>
-          <div class="stat-value" style="font-size: 1.15rem;">nivanexus.vercel.app</div>
-          <div class="stat-sub">Canlı Durum & Hizmet Paneli</div>
-        </div>
+      <div class="btn-row">
+        <a
+          class="btn btn-primary"
+          href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663"
+          target="_blank"
+          rel="noopener"
+        >Botu Sunucuna Ekle</a>
+        <a class="btn btn-success" href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Destek Sunucusu</a>
+        <a class="btn" href="https://nivanexus.vercel.app" target="_blank" rel="noopener">nivanexus.vercel.app</a>
       </div>
     </section>
 
-    <section id="ozellikler">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Öne Çıkan Özellikler</h2>
-          <p class="section-desc">Sunucu düzeni, topluluk etkileşimi ve yönetim araçları tek yapıda.</p>
-        </div>
+    <section class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Komut Öneki</div>
+        <div class="stat-val">.</div>
       </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3>Tam Moderasyon & Guard</h3>
-          <p>Yasaklama, atma, süreli susturma (.mute/.unmute), ban affı, rol verme/alma, kanal sıfırlama (.nuke), küfür engeli ve mesaj limiti.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎟️</div>
-          <h3>Destek (Ticket) & DM Kontrolü</h3>
-          <p>Tek tuşla özel destek kanalı açma/kapatma ve yöneticilere özel bireysel/toplu DM gönderim akışı.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏷️</div>
-          <h3>Durum, Tag & Yenileme</h3>
-          <p>Kullanıcı durumuna göre otomatik rol atama (.durumayarla), tag tarama (.tagayarla) ve anlık sistem yenileme (.yenile).</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
-          <h3>Çekiliş, Ship & Sayı Oyunu</h3>
-          <p>Buton katılımlı çekilişler (.cekilis), uyum kartları (.ship), AFK sistemi (.afk) ve 3 haklı sayı tutma oyunu (.sayıtut).</p>
-        </div>
+      <div class="stat-box">
+        <div class="stat-label">Günlük AI Hakkı</div>
+        <div class="stat-val">5 / Gün</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Canlı Aktiflik Hızı</div>
+        <div class="stat-val">3 Saniye</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sayı Oyunu</div>
+        <div class="stat-val">1–20 (3 Hak)</div>
       </div>
     </section>
 
-    <section id="komutlar">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Komut Rehberi</h2>
-          <p class="section-desc">Tüm güncel komutları kategoriye göre filtreleyebilir veya arayabilirsin.</p>
-        </div>
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="hepsi">Tümü</button>
+        <button class="tab" data-cat="genel">Genel & AI</button>
+        <button class="tab" data-cat="moderasyon">Moderasyon</button>
+        <button class="tab" data-cat="eglence">Eğlence</button>
+        <button class="tab" data-cat="hizmet">Hizmet & Durum</button>
+        <button class="tab" data-cat="sahip">Bot Sahibi</button>
       </div>
+      <input class="search" id="search" type="text" placeholder="Komut veya açıklama ara..." />
+    </div>
 
-      <div class="toolbar">
-        <div class="filter-tabs" id="filterTabs">
-          <button class="tab-btn active" data-cat="all">Tümü</button>
-          <button class="tab-btn" data-cat="moderasyon">Moderasyon</button>
-          <button class="tab-btn" data-cat="genel">Genel</button>
-          <button class="tab-btn" data-cat="eglence">Eğlence</button>
-          <button class="tab-btn" data-cat="hizmet">Hizmet & Durum</button>
-          <button class="tab-btn" data-cat="sahip">Bot Sahibi</button>
-        </div>
-        <input class="search-input" type="text" id="cmdSearch" placeholder="Komut veya açıklama ara..." />
-      </div>
+    <section class="grid" id="cmdGrid"></section>
 
-      <div class="cmd-grid" id="cmdGrid"></div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <div>NivaNexus • Kış & Yeni Yıl Temalı Bot Paneli</div>
-    <div>Web: <a href="https://nivanexus.vercel.app" style="color: var(--accent-cyan); text-decoration: none;">nivanexus.vercel.app</a></div>
-  </footer>
+    <footer>
+      NivaNexus • Güncel Komut Merkezi — nivanexus.vercel.app
+    </footer>
+  </div>
 
   <script>
     const commands = [
-      // Moderasyon
-      { cmd: '.ban @kişi [sebep]', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Seçilen üyeyi belirtilen sebep ile sunucudan yasaklar.' },
-      { cmd: '.kick @kişi [sebep]', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Seçilen üyeyi sunucudan atar.' },
-      { cmd: '.mute @kişi <süre> [sebep]', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Üyeyi belirtilen süre boyunca susturur (örn: 1dk, 10m, 2 saat).' },
-      { cmd: '.unmute @kişi', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Üyenin susturma cezasını kaldırır.' },
-      { cmd: '.banaffı', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Sunucudaki tüm yasakları kaldırır.' },
-      { cmd: '.rolver @kişi <rol>', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Üyeye belirtilen rolü verir.' },
-      { cmd: '.rolal @kişi <rol>', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Üyeden belirtilen rolü alır.' },
-      { cmd: '.sil <1-100>', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Kanalda belirtilen sayıda mesajı toplu siler.' },
-      { cmd: '.nuke', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Kanalı aynı izinlerle sıfırlar ve yeniden oluşturur.' },
-      { cmd: '.küfür-aç / .küfür-kapa', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Sunucudaki küfür engel filtresini açar veya kapatır.' },
-      { cmd: '.sa-as aç/kapa', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Selam verildiğinde otomatik yanıt sistemini ayarlar.' },
-      { cmd: '.dm @kişi/herkes <mesaj>', cat: 'moderasyon', label: 'Moderasyon', cls: 'tag-mod', desc: 'Yöneticilere özel bireysel veya sunucu geneli DM gönderir.' },
+      { name: ".ai", cat: "genel", desc: "Yapay zekâ ile sohbet eder. Ağır/kod isteklerinde onay butonuna basarak devam edebilirsin.", usage: ".ai Bugün nasıl bir plan yapmalıyım?" },
+      { name: ".afk", cat: "genel", desc: "AFK moduna geçer, etiketlendiğinde sebep ve süreyi bildirir.", usage: ".afk Ders çalışıyorum" },
+      { name: ".pp / .avatar", cat: "genel", desc: "Kullanıcının avatarını yüksek çözünürlükte gösterir ve açma/indirme butonu sunar.", usage: ".pp @kişi" },
+      { name: ".banner", cat: "genel", desc: "Kullanıcının profil bannerını gösterir.", usage: ".banner @kişi" },
+      { name: ".cekilis", cat: "genel", desc: "Buton katılımlı süreli çekiliş başlatır ve bitince kazananları seçer.", usage: ".cekilis 10dk 1 Nitro" },
+      { name: ".ship", cat: "genel", desc: "İki kişi arasında rastgele uyum oranı ve bar kartı oluşturur.", usage: ".ship @kişi1 @kişi2" },
+      { name: ".kullanıcı", cat: "genel", desc: "Kullanıcı adı, ID ve sunucuya katılım tarihini gösterir.", usage: ".kullanıcı @kişi" },
+      { name: ".istatistikler", cat: "genel", desc: "Sunucu üye/bot sayısını, kuruluş tarihini ve bot gecikmesini listeler.", usage: ".istatistikler" },
+      { name: ".swlogo", cat: "genel", desc: "Sunucunun logosunu gösterir.", usage: ".swlogo" },
+      { name: ".yardım", cat: "genel", desc: "Kategorili yardım menüsünü butonlarla açar.", usage: ".yardım" },
 
-      // Genel
-      { cmd: '.afk [sebep]', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Kullanıcıyı AFK moduna alır; etiketlenince sebebini bildirir.' },
-      { cmd: '.pp [@kişi] / .avatar [@kişi]', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Kullanıcının avatarını yüksek çözünürlükte gösterir ve indirme linki sunar.' },
-      { cmd: '.banner [@kişi]', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Kullanıcının profil bannerını gösterir ve indirme linki sunar.' },
-      { cmd: '.cekilis <süre> <kazanan> <ödül>', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Buton katılımlı çekiliş başlatır ve süre bitince kazananı seçer.' },
-      { cmd: '.ship [@kişi] [@kişi]', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'İki kullanıcı arasında uyum yüzdesi ve görsel bar kartı oluşturur.' },
-      { cmd: '.kullanıcı [@kişi]', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Kullanıcı adı, ID ve sunucuya katılım tarihini gösterir.' },
-      { cmd: '.istatistikler', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Sunucu üye/bot sayısı, kuruluş tarihi ve gecikme bilgisini verir.' },
-      { cmd: '.swlogo', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Sunucunun logosunu büyük boyutta gösterir.' },
-      { cmd: '.yardım', cat: 'genel', label: 'Genel', cls: 'tag-gen', desc: 'Kategori butonlu yardım menüsünü açar.' },
+      { name: ".ban", cat: "moderasyon", desc: "Belirtilen üyeyi sunucudan yasaklar.", usage: ".ban @kişi Kural ihlali" },
+      { name: ".kick", cat: "moderasyon", desc: "Belirtilen üyeyi sunucudan atar.", usage: ".kick @kişi Spam" },
+      { name: ".mute", cat: "moderasyon", desc: "Üyeyi belirlenen süre boyunca susturur.", usage: ".mute @kişi 10dk Sohbeti bozma" },
+      { name: ".unmute", cat: "moderasyon", desc: "Üyenin susturmasını kaldırır.", usage: ".unmute @kişi" },
+      { name: ".banaffı", cat: "moderasyon", desc: "Sunucudaki tüm yasakları kaldırır.", usage: ".banaffı" },
+      { name: ".rolver / .rolal", cat: "moderasyon", desc: "Kullanıcıya rol verir veya üzerinden rol alır.", usage: ".rolver @kişi @Üye" },
+      { name: ".sil", cat: "moderasyon", desc: "Kanalda 1 ile 100 arasında mesaj siler.", usage: ".sil 20" },
+      { name: ".nuke", cat: "moderasyon", desc: "Kanalı aynı izinlerle klonlayıp sıfırlar.", usage: ".nuke" },
+      { name: ".küfür-aç / .küfür-kapa", cat: "moderasyon", desc: "Sunucuda küfür engel sistemini açar veya kapatır.", usage: ".küfür-aç" },
+      { name: ".sa-as", cat: "moderasyon", desc: "Selam ('sa') mesajlarına otomatik yanıt sistemini yönetir.", usage: ".sa-as aç" },
+      { name: ".dm", cat: "moderasyon", desc: "Etiketlenen kişiye veya sunucudaki herkese özel mesaj gönderir.", usage: ".dm @kişi Merhaba" },
+      { name: ".öneripanel / .şikayetpanel / .destekpanel", cat: "moderasyon", desc: "Öneri, şikayet veya destek talebi buton panellerini kurar.", usage: ".destekpanel" },
 
-      // Eğlence
-      { cmd: '.sayıtut', cat: 'eglence', label: 'Eğlence', cls: 'tag-fun', desc: '1-20 arası sayı tutma oyunu başlatır; kullanıcının 3 tahmin hakkı vardır.' },
-      { cmd: '.zar', cat: 'eglence', label: 'Eğlence', cls: 'tag-fun', desc: '1 ile 6 arasında rastgele zar atar.' },
-      { cmd: '.şans', cat: 'eglence', label: 'Eğlence', cls: 'tag-fun', desc: 'Rastgele şans yüzdesi hesaplar.' },
-      { cmd: '.espri', cat: 'eglence', label: 'Eğlence', cls: 'tag-fun', desc: 'Rastgele espri paylaşır.' },
+      { name: ".sayıtut", cat: "eglence", desc: "1 ile 20 arasında sayı tutar; 3 tahmin hakkıyla sohbetten tahmin edilir.", usage: ".sayıtut" },
+      { name: ".zar", cat: "eglence", desc: "1 ile 6 arasında zar atar.", usage: ".zar" },
+      { name: ".şans", cat: "eglence", desc: "Günün şans yüzdesini gösterir.", usage: ".şans" },
+      { name: ".espri", cat: "eglence", desc: "Rastgele bir espri paylaşır.", usage: ".espri" },
 
-      // Hizmet & Durum
-      { cmd: '.hizmetler', cat: 'hizmet', label: 'Hizmet & Durum', cls: 'tag-srv', desc: 'Botun kaç sunucuda ve en çok hangi sunucuda aktif olduğunu gösterir.' },
-      { cmd: '.hizmetlersw', cat: 'hizmet', label: 'Hizmet & Durum', cls: 'tag-srv', desc: 'Botun bulunduğu tüm sunucuları ID ve üye sayılarıyla listeler.' },
-      { cmd: '.aktiflik', cat: 'hizmet', label: 'Hizmet & Durum', cls: 'tag-srv', desc: 'Canlı aktiflik durumu, ping ve çalışma süresini anlık günceller.' },
-      { cmd: '.botekle', cat: 'hizmet', label: 'Hizmet & Durum', cls: 'tag-srv', desc: 'Bot davet bağlantısını ve nivanexus.vercel.app linkini paylaşır.' },
+      { name: ".hizmetler", cat: "hizmet", desc: "Aktif sunucu sayısını ve en yüksek üyeli sunucuyu gösterir.", usage: ".hizmetler" },
+      { name: ".hizmetlersw", cat: "hizmet", desc: "Botun bulunduğu tüm sunucuları ID ve üye sayısıyla listeler.", usage: ".hizmetlersw" },
+      { name: ".aktiflik", cat: "hizmet", desc: "Canlı aktiflik, çalışma süresi ve ping mesajını 3 saniyede bir günceller.", usage: ".aktiflik" },
+      { name: ".botekle", cat: "hizmet", desc: "Bot davet bağlantısını, destek sunucusunu ve web sitesini paylaşır.", usage: ".botekle" },
 
-      // Bot Sahibi
-      { cmd: '.ticket', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Özel destek kanalı açma butonlu ticket panelini kurar.' },
-      { cmd: '.guard [aç/kapat/limit]', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Guard korumasını açar/kapatır ve mesaj limitini ayarlar.' },
-      { cmd: '.tagayarla', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Belirtilen taga sahip üyeleri tarar ve ilgili rolü verir.' },
-      { cmd: '.durumayarla <isim> @rol', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Özel durum metnine göre rol kuralı ekler, listeler veya siler.' },
-      { cmd: '.yenile', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Bot durumunu ve sunuculardaki durum rol kurallarını yeniler.' },
-      { cmd: '.panel', cat: 'sahip', label: 'Bot Sahibi', cls: 'tag-own', desc: 'Bot sahibine DM üzerinden kontrol panelini gönderir.' }
+      { name: ".ticket", cat: "sahip", desc: "Bot sahiplerine özel destek paneli kurar.", usage: ".ticket" },
+      { name: ".guard", cat: "sahip", desc: "Guard spam korumasını açar, kapatır veya mesaj limitini ayarlar.", usage: ".guard limit 10" },
+      { name: ".tagayarla", cat: "sahip", desc: "Belirlenen tagı taşıyan üyeleri tarar ve rol verir.", usage: ".tagayarla NVX @TagRol" },
+      { name: ".durumayarla", cat: "sahip", desc: "Özel durum metnine göre otomatik rol kuralı ekler, listeler veya siler.", usage: ".durumayarla nivanexus @Destekçi" },
+      { name: ".yenile", cat: "sahip", desc: "Durum yazısını ve durum kurallarını yeniler.", usage: ".yenile" },
+      { name: ".panel", cat: "sahip", desc: "Bot sahibine DM kontrol panelini gönderir.", usage: ".panel" }
     ];
 
-    const cmdGrid = document.getElementById('cmdGrid');
-    const filterTabs = document.getElementById('filterTabs');
-    const cmdSearch = document.getElementById('cmdSearch');
+    const catLabels = {
+      genel: "Genel & AI",
+      moderasyon: "Moderasyon",
+      eglence: "Eğlence",
+      hizmet: "Hizmet & Durum",
+      sahip: "Bot Sahibi"
+    };
 
-    let activeCat = 'all';
+    let activeCat = "hepsi";
+    let query = "";
 
-    function renderCommands() {
-      const q = cmdSearch.value.trim().toLowerCase();
-      const filtered = commands.filter((item) => {
-        const matchCat = activeCat === 'all' || item.cat === activeCat;
-        const matchSearch =
+    const grid = document.getElementById("cmdGrid");
+    const tabs = document.querySelectorAll(".tab");
+    const search = document.getElementById("search");
+
+    function render() {
+      const filtered = commands.filter((c) => {
+        const catOk = activeCat === "hepsi" || c.cat === activeCat;
+        const q = query.trim().toLowerCase();
+        const textOk =
           !q ||
-          item.cmd.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.label.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+          c.name.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          c.usage.toLowerCase().includes(q);
+        return catOk && textOk;
       });
 
-      cmdGrid.innerHTML = filtered.map((item) => `
-        <article class="cmd-card">
-          <div class="cmd-top">
-            <code class="cmd-code">${item.cmd}</code>
-            <span class="cmd-tag ${item.cls}">${item.label}</span>
-          </div>
-          <p class="cmd-desc">${item.desc}</p>
-        </article>
-      `).join('');
+      grid.innerHTML = filtered
+        .map(
+          (c) => `
+          <article class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-name">${c.name}</span>
+              <span class="cmd-cat">${catLabels[c.cat] || c.cat}</span>
+            </div>
+            <p class="cmd-desc">${c.desc}</p>
+            <div class="cmd-usage">${c.usage}</div>
+          </article>
+        `
+        )
+        .join("");
     }
 
-    filterTabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCat = btn.dataset.cat;
-      renderCommands();
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCat = tab.dataset.cat;
+        render();
+      });
     });
 
-    cmdSearch.addEventListener('input', renderCommands);
-    renderCommands();
+    search.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
 
-    // Kar taneleri efekti
-    const snowLayer = document.getElementById('snowLayer');
-    for (let i = 0; i < 24; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'flake';
-      flake.textContent = i % 3 === 0 ? '✦' : '❄';
-      flake.style.left = `${Math.random() * 100}%`;
-      flake.style.fontSize = `${10 + Math.random() * 10}px`;
-      flake.style.animationDuration = `${9 + Math.random() * 11}s`;
-      flake.style.animationDelay = `${Math.random() * 8}s`;
-      snowLayer.appendChild(flake);
-    }
+    render();
   </script>
 </body>
 </html>
