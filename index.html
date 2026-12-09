@@ -1,1233 +1,1059 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NivaNexus • Yeni Yıl Kış Temalı Komut Merkezi</title>
+  <title>NivaNexus • Yeni Nesil Discord Botu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #060b16;
-      --bg-2: #0c192e;
-      --card: rgba(15, 27, 48, 0.78);
-      --card-hover: rgba(22, 41, 72, 0.92);
-      --border: rgba(145, 213, 255, 0.16);
-      --border-glow: rgba(110, 224, 255, 0.48);
-      --text: #f4f9ff;
-      --muted: #9eb7d6;
-      --ice: #6be0ff;
-      --gold: #ffd166;
-      --crimson: #ff4d6d;
-      --admin-red: #e6243b;
-      --admin-red-2: #ff3b52;
-      --pine: #19d39a;
+      --bg: #050811;
+      --bg-elevated: #0b1120;
+      --card: rgba(15, 23, 42, 0.65);
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --cyan: #22d3ee;
+      --blue: #0284c7;
+      --navy: #0a192f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(107, 224, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(255, 77, 109, 0.14), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(25, 211, 154, 0.12), transparent 50%),
-        linear-gradient(170deg, var(--bg-1), var(--bg-2));
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
+      line-height: 1.6;
     }
 
-    #snowCanvas {
+    /* Arka plan ışık efektleri */
+    .ambient-bg {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(2, 132, 199, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.12), transparent 50%),
+        linear-gradient(180deg, #04070f 0%, #070d1b 50%, #04070f 100%);
     }
 
-    .aurora {
+    .grid-overlay {
       position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 920px;
-      height: 260px;
-      background: linear-gradient(90deg, rgba(107, 224, 255, 0.18), rgba(255, 209, 102, 0.14), rgba(255, 77, 109, 0.18));
-      filter: blur(75px);
-      animation: auroraShift 8s ease-in-out infinite alternate;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes auroraShift {
-      0% { transform: translateX(-54%) scale(0.96); opacity: 0.7; }
-      100% { transform: translateX(-46%) scale(1.06); opacity: 1; }
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     }
 
     .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
+      width: min(1180px, 92%);
       margin: 0 auto;
-      padding: 20px 18px 72px;
     }
 
-    .top-bar {
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 8, 17, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
       display: flex;
-      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
     }
 
-    .admin-btn {
-      background: linear-gradient(135deg, var(--admin-red), var(--admin-red-2));
-      color: #ffffff;
-      border: 1px solid rgba(255, 130, 145, 0.55);
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 13px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
       font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 6px 22px rgba(230, 36, 59, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
     }
 
-    .admin-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 28px rgba(255, 59, 82, 0.6);
-    }
-
-    .hero {
-      position: relative;
-      background: linear-gradient(135deg, rgba(16, 33, 60, 0.86), rgba(10, 22, 42, 0.88));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+      border: 1px solid rgba(34, 211, 238, 0.45);
       overflow: hidden;
-      animation: floatIn 0.7s ease both;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -60%;
-      width: 55%;
-      height: 220%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      transform: rotate(24deg);
-      animation: shineSweep 6.5s infinite;
-      pointer-events: none;
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    @keyframes shineSweep {
-      0%, 70% { left: -60%; }
-      100% { left: 130%; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
     }
 
-    @keyframes floatIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
-    .ny-pill {
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, rgba(255, 77, 109, 0.2), rgba(255, 209, 102, 0.2));
-      color: var(--gold);
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-bottom: 14px;
-      box-shadow: 0 0 18px rgba(255, 209, 102, 0.15);
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
     }
 
-    h1 {
-      font-size: clamp(28px, 4.4vw, 44px);
-      line-height: 1.15;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #ffffff 0%, #9ceaff 55%, #ffd166 100%);
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(34, 211, 238, 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 78px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 45%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 740px;
-      margin-bottom: 22px;
-      font-size: 15px;
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin-bottom: 30px;
     }
 
-    .btn-row {
+    .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      text-decoration: none;
-      padding: 12px 19px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: rgba(20, 38, 68, 0.85);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: var(--border-glow);
-      box-shadow: 0 10px 24px rgba(107, 224, 255, 0.18);
-    }
-
-    .btn-ice {
-      background: linear-gradient(135deg, #2589ff, #00c6ff);
-      color: #04101f;
-      border-color: transparent;
-      box-shadow: 0 8px 22px rgba(0, 198, 255, 0.28);
-    }
-
-    .btn-festive {
-      background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.25);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 540px;
     }
 
     .stat-box {
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(12px);
     }
 
-    .stat-box:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-glow);
-      box-shadow: 0 12px 28px rgba(107, 224, 255, 0.14);
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    .stat-val {
-      font-size: 20px;
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
       font-weight: 800;
-      color: var(--ice);
+      color: var(--cyan);
     }
 
-    .stat-box:nth-child(2) .stat-val { color: var(--gold); }
-    .stat-box:nth-child(3) .stat-val { color: var(--pine); }
-    .stat-box:nth-child(4) .stat-val { color: #ff8fa3; }
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    /* Bot Vitrin Kartı (Logo burada büyük ve premium sergilenir) */
+    .bot-showcase {
+      position: relative;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 15, 32, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(2, 132, 199, 0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .bot-showcase::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.65), rgba(2, 132, 199, 0.1), rgba(34, 211, 238, 0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .bot-avatar-frame {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 20px;
+      border-radius: 32px;
+      background: #ffffff;
+      padding: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 0 0 6px rgba(34, 211, 238, 0.15),
+        0 20px 50px rgba(34, 211, 238, 0.35);
+      position: relative;
+    }
+
+    .bot-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 6px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #a5f3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .bot-showcase h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .bot-showcase p {
+      color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 20px;
     }
 
-    .tabs {
+    .mini-terminal {
+      background: #03060d;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .mini-terminal .line {
+      margin-bottom: 6px;
+    }
+
+    .mini-terminal .line:last-child {
+      margin-bottom: 0;
+    }
+
+    .cmd-accent {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Özellikler */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Komutları Gör Bölümü */
+    .commands-cta-box {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(15, 23, 42, 0.85));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 34px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .commands-panel {
+      display: none;
+      background: rgba(9, 14, 28, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .commands-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .commands-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .tab {
-      background: var(--card);
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.9);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
       font-weight: 700;
-      transition: all 0.2s ease;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .tab:hover {
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .search-input {
+      background: #040711;
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      border-color: var(--border-glow);
-      transform: translateY(-2px);
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, var(--ice), #3b82f6);
-      color: #051122;
-      border-color: transparent;
-      box-shadow: 0 6px 18px rgba(107, 224, 255, 0.3);
-    }
-
-    .search {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 15px;
-      font-size: 14px;
-      min-width: 230px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      min-width: 250px;
+      font-family: inherit;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search:focus {
-      border-color: var(--ice);
-      box-shadow: 0 0 0 3px rgba(107, 224, 255, 0.16);
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
     }
 
-    .grid {
+    .commands-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .cmd-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 19px;
+      border-radius: 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      animation: cardPop 0.35s ease both;
-    }
-
-    @keyframes cardPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .cmd-card:hover {
-      transform: translateY(-5px);
-      background: var(--card-hover);
-      border-color: var(--border-glow);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(107, 224, 255, 0.12);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
     }
 
     .cmd-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cmd-name {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(107, 224, 255, 0.14);
-      color: var(--ice);
-      border: 1px solid rgba(107, 224, 255, 0.25);
-      padding: 4px 10px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .cmd-cat {
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .cmd-desc {
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .cmd-usage {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--pine);
-      background: rgba(25, 211, 154, 0.09);
-      border: 1px solid rgba(25, 211, 154, 0.2);
-      padding: 8px 11px;
-      border-radius: 10px;
-      overflow-x: auto;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 8, 18, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #0e1a2f;
-      border: 1px solid rgba(255, 77, 109, 0.4);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: #ff6b81;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .form-group {
-      margin-bottom: 13px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .form-input {
-      width: 100%;
-      background: #08101e;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 13px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .form-input:focus {
-      border-color: var(--admin-red-2);
-    }
-
-    .error-msg {
-      color: #ff6b81;
-      font-size: 13px;
-      margin-bottom: 12px;
-      min-height: 18px;
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--admin-red), var(--admin-red-2));
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .admin-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .admin-metric {
-      background: #08101e;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .admin-metric-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .admin-metric-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--ice);
-    }
-
-    .log-section-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .log-list {
-      background: #08101e;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .log-item {
-      background: rgba(18, 32, 58, 0.7);
-      border: 1px solid rgba(145, 213, 255, 0.12);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .log-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-    }
-
-    .tag-in {
-      color: var(--pine);
-    }
-
-    .tag-out {
-      color: #ff6b81;
-    }
-
-    .log-sub {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .db-note {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .admin-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
       flex-wrap: wrap;
     }
 
-    .secondary-action {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
+    .cmd-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    .cmd-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-new {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-cat {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      font-size: 0.74rem;
       font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .cmd-desc {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .copy-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
     footer {
-      margin-top: 44px;
-      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 34px 0;
+      margin-top: 40px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 46px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .commands-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="aurora"></div>
-  <canvas id="snowCanvas"></canvas>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
 
-  <div class="container">
-    <div class="top-bar">
-      <button class="admin-btn" id="openAdminBtn" type="button">🔴 Admin Panel Gir</button>
-    </div>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo-wrap">
+          <img
+            src="./logo.jpg"
+            alt="NivaNexus Bot Logosu"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
+          />
+        </div>
+        <span>Niva<span class="gradient-text">Nexus</span></span>
+      </a>
 
-    <section class="hero">
-      <div class="ny-pill">❄️ YENİ YIL ÖZEL • KAR TEMALI SÜRÜM • PREFIX: .</div>
-      <h1>NivaNexus • Kış & Yeni Yıl Komut Merkezi</h1>
-      <p>
-        Karlı geceler, hızlı yapay zekâ yanıtları, güçlü moderasyon, 3 haklı sayı oyunu, canlı aktiflik sayacı ve destek sistemleriyle NivaNexus sunucunu yeni yıla hazırlar.
-      </p>
-      <div class="btn-row">
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#komutlar">Komutlar</a>
+        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Destek Sunucusu</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-glass" id="navCommandsBtn">📜 Komutları Gör</button>
         <a
-          class="btn btn-ice"
           href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663"
           target="_blank"
           rel="noopener"
-        >❄️ Botu Sunucuna Ekle</a>
-        <a class="btn btn-festive" href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">🎄 Destek Sunucusu</a>
-        <a class="btn" href="https://nivanexus.vercel.app" target="_blank" rel="noopener">✨ nivanexus.vercel.app</a>
+          class="btn btn-primary"
+        >
+          + Sunucuna Ekle
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Bölümü -->
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>7/24 Aktif • Önek: . (Nokta)</span>
+        </div>
+
+        <h1>
+          Sunucunu <span class="gradient-text">NivaNexus</span> ile Üst Seviyeye Taşı.
+        </h1>
+
+        <p>
+          Sunucuya özel <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket Sistemi</strong>,
+          <strong>Kanal Kilitleme (.lock)</strong>, <strong>Üye &amp; Bot Ayrı Otorol</strong> ve
+          <strong>Yapay Zekâ (.ai)</strong> tek botta bir arada.
+        </p>
+
+        <div class="hero-buttons">
+          <a
+            href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            🚀 Botu Sunucuna Ekle
+          </a>
+
+          <button type="button" class="btn btn-glass" id="heroCommandsBtn">
+            📜 Komutları Gör (30+ Komut)
+          </button>
+
+          <a
+            href="https://discord.gg/y7eXXWFmxb"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-glass"
+          >
+            💬 Destek Sunucusu
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>. (Nokta)</strong>
+            <span>Hızlı Komut Öneki</span>
+          </div>
+          <div class="stat-box">
+            <strong>%100 Türkçe</strong>
+            <span>Kolay Kullanım</span>
+          </div>
+          <div class="stat-box">
+            <strong>Gemini AI</strong>
+            <span>Akıllı Sohbet Asistanı</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bot Fotosu / Avatar Vitrini -->
+      <div class="bot-showcase">
+        <div class="bot-avatar-frame">
+          <img
+            src="./logo.jpg"
+            alt="NivaNexus Resmi Bot Avatarı"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
+          />
+        </div>
+
+        <div class="verified-badge">⚡ Resmi Bot Profili</div>
+        <h3>NivaNexus</h3>
+        <p>Moderasyon • Ticket &amp; Panel • Otorol • Yapay Zekâ</p>
+
+        <div class="mini-terminal">
+          <div class="line"><span class="cmd-accent">.öneripanel</span> #öneri #yetkili-log</div>
+          <div class="line"><span class="cmd-accent">.şikayetpanel</span> #şikayet #yetkili-log</div>
+          <div class="line"><span class="cmd-accent">.destekpanel</span> #destek</div>
+          <div class="line"><span class="cmd-accent">.otorol</span> üye @Üye &nbsp;|&nbsp; <span class="cmd-accent">.otorol</span> bot @Bot</div>
+          <div class="line"><span class="cmd-accent">.lock</span> &nbsp;/&nbsp; <span class="cmd-accent">.unlock</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="stats">
-      <div class="stat-box">
-        <div class="stat-label">Komut Öneki</div>
-        <div class="stat-val">.</div>
+    <!-- Öne Çıkan Özellikler -->
+    <section id="ozellikler" class="section">
+      <div class="section-head">
+        <h2>Sunucun İçin Tasarlanan Güçlü Sistemler</h2>
+        <p>Her sunucunun kendi yetkili kanallarına ve kurallarına göre çalışan modüler yapı.</p>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">Günlük AI Hakkı</div>
-        <div class="stat-val">5 / Gün</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Canlı Aktiflik Hızı</div>
-        <div class="stat-val">3 Saniye</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Sayı Oyunu</div>
-        <div class="stat-val">1–20 (3 Hak)</div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3>Sunucuya Özel Öneri &amp; Şikayet</h3>
+          <p>
+            <code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin kanala kur, gelen kayıtları doğrudan kendi yetkili kanalına düşür.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Tek Komutla Kanal Kilitleme</h3>
+          <p>
+            <code>.lock</code> veya <code>.kilid</code> yazdığında normal üyelerin mesaj yazması ve alt başlık (thread) açması anında kapatılır.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h3>Üye &amp; Bot Ayrı Otorol</h3>
+          <p>
+            <code>.otorol üye @rol</code> ve <code>.otorol bot @rol</code> komutlarıyla sunucuya gelen insanlara ve botlara ayrı roller otomatik verilir.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎫</div>
+          <h3>Gelişmiş Destek Paneli</h3>
+          <p>
+            <code>.destekpanel</code> komutuyla üyeler tek tıkla kendilerine özel destek odası açabilir, yetkililer iş bitince tek tuşla kapatabilir.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Yapay Zekâ &amp; Davet Ödülü</h3>
+          <p>
+            <code>.ai</code> ile sorularını yanıtlat, kod yazdır; destek sunucusuna 1 davet yaparak sınırsız yapay zekâ erişimi kazan.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎉</div>
+          <h3>Davet Şartlı Çekilişler</h3>
+          <p>
+            <code>.cekilis 10dk 1 1davet Nitro</code> gibi komutlarla davet şartlı veya herkese açık canlı sayaçlı çekilişler başlat.
+          </p>
+        </div>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-cat="hepsi">❄️ Tümü</button>
-        <button class="tab" data-cat="genel">✨ Genel & AI</button>
-        <button class="tab" data-cat="moderasyon">🛡️ Moderasyon</button>
-        <button class="tab" data-cat="eglence">🎮 Eğlence</button>
-        <button class="tab" data-cat="hizmet">📊 Hizmet & Durum</button>
-        <button class="tab" data-cat="sahip">👑 Bot Sahibi</button>
-      </div>
-      <input class="search" id="search" type="text" placeholder="🔍 Komut veya özellik ara..." />
-    </div>
-
-    <section class="grid" id="cmdGrid"></section>
-
-    <footer>
-      ❄️ Mutlu Yıllar • NivaNexus Güncel Komut Merkezi — nivanexus.vercel.app
-    </footer>
-  </div>
-
-  <!-- Admin Modal -->
-  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">🛡️ Admin Panel Girişi</div>
-        <button class="close-btn" id="closeAdminBtn" type="button">✕</button>
+    <!-- Komutlar Bölümü -->
+    <section id="komutlar" class="section">
+      <div class="commands-cta-box">
+        <h2 style="font-size: 1.9rem; font-weight: 800; margin-bottom: 10px;">Tüm Bot Komutlarını Keşfet</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto 22px;">
+          Moderasyon, yeni eklenen paneller, otorol, kanal kilitleme, yapay zekâ ve eğlence komutlarının tamamını tek tıkla görüntüle ve kopyala.
+        </p>
+        <button type="button" class="btn btn-primary" id="toggleCommandsBtn">
+          📜 Komutları Gör
+        </button>
       </div>
 
-      <form id="adminLoginForm">
-        <div class="form-group">
-          <label class="form-label" for="adminUser">Kullanıcı Adı</label>
-          <input class="form-input" id="adminUser" type="text" autocomplete="username" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="adminPass">Şifre</label>
-          <input class="form-input" id="adminPass" type="password" autocomplete="current-password" required />
-        </div>
-        <div class="error-msg" id="loginError"></div>
-        <button class="submit-btn" type="submit">Panele Gir</button>
-      </form>
+      <div class="commands-panel" id="commandsPanel">
+        <div class="commands-toolbar">
+          <div class="filter-tabs" id="filterTabs">
+            <button type="button" class="tab-btn active" data-cat="hepsi">Tümü</button>
+            <button type="button" class="tab-btn" data-cat="yeni">✨ Yeni Eklenenler</button>
+            <button type="button" class="tab-btn" data-cat="moderasyon">🛡️ Moderasyon</button>
+            <button type="button" class="tab-btn" data-cat="genel">🌐 Genel &amp; AI</button>
+            <button type="button" class="tab-btn" data-cat="eglence">🎮 Eğlence</button>
+            <button type="button" class="tab-btn" data-cat="hizmet">📊 Hizmet &amp; Durum</button>
+          </div>
 
-      <div id="adminDashboard" style="display: none;">
-        <div class="admin-stats-grid">
-          <div class="admin-metric">
-            <div class="admin-metric-label">Toplam Giriş</div>
-            <div class="admin-metric-val" id="metricVisits">0</div>
-          </div>
-          <div class="admin-metric">
-            <div class="admin-metric-label">Şu An İçeride</div>
-            <div class="admin-metric-val" id="metricActiveNow">0</div>
-          </div>
-          <div class="admin-metric">
-            <div class="admin-metric-label">Toplam Süre</div>
-            <div class="admin-metric-val" id="metricTotalTime">0sn</div>
-          </div>
-          <div class="admin-metric">
-            <div class="admin-metric-label">Ort. Kalma Süresi</div>
-            <div class="admin-metric-val" id="metricAvgTime">0sn</div>
-          </div>
+          <input
+            type="text"
+            id="commandSearch"
+            class="search-input"
+            placeholder="Komut ara (ör. lock, otorol, öneripanel)..."
+          />
         </div>
 
-        <div class="log-section-title">📋 Girenler & Çıkanlar Hareket Geçmişi</div>
-        <div class="log-list" id="visitorLogList">
-          <div class="log-sub">Kayıtlar yükleniyor...</div>
-        </div>
+        <div class="commands-grid" id="commandsGrid"></div>
+      </div>
+    </section>
+  </main>
 
-        <div class="db-note" id="dbStatusText">Veritabanı durumu kontrol ediliyor...</div>
-        <div class="admin-actions">
-          <button class="secondary-action" id="refreshStatsBtn" type="button">Yenile</button>
-          <button class="secondary-action" id="resetStatsBtn" type="button">Kayıtları Sıfırla</button>
-          <button class="secondary-action" id="logoutAdminBtn" type="button">Çıkış Yap</button>
-        </div>
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>NivaNexus</strong> • Tüm Hakları Saklıdır © 2026
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="https://nivanexus.vercel.app" style="color: var(--cyan); text-decoration: none;">nivanexus.vercel.app</a>
+        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Destek Sunucusu</a>
+        <a href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Botu Ekle</a>
       </div>
     </div>
-  </div>
+  </footer>
 
   <script>
-    const commands = [
-      { name: ".ai", cat: "genel", desc: "Yapay zekâ ile sohbet eder. Ağır/kod isteklerinde onay butonuna basarak devam edebilirsin.", usage: ".ai Bugün nasıl bir plan yapmalıyım?" },
-      { name: ".davetlink", cat: "genel", desc: "Destek sunucusuna 1 kişi çekip limitsiz AI almak için özel davet linki üretir.", usage: ".davetlink" },
-      { name: ".afk", cat: "genel", desc: "AFK moduna geçer, etiketlendiğinde sebep ve süreyi bildirir.", usage: ".afk Ders çalışıyorum" },
-      { name: ".pp / .avatar", cat: "genel", desc: "Kullanıcının avatarını yüksek çözünürlükte gösterir ve açma/indirme butonu sunar.", usage: ".pp @kişi" },
-      { name: ".banner", cat: "genel", desc: "Kullanıcının profil bannerını gösterir.", usage: ".banner @kişi" },
-      { name: ".cekilis", cat: "genel", desc: "Buton katılımlı süreli çekiliş başlatır ve bitince kazananları seçer.", usage: ".cekilis 10dk 1 Nitro" },
-      { name: ".ship", cat: "genel", desc: "İki kişi arasında rastgele uyum oranı ve bar kartı oluşturur.", usage: ".ship @kişi1 @kişi2" },
-      { name: ".kullanıcı", cat: "genel", desc: "Kullanıcı adı, ID ve sunucuya katılım tarihini gösterir.", usage: ".kullanıcı @kişi" },
-      { name: ".istatistikler", cat: "genel", desc: "Sunucu üye/bot sayısını, kuruluş tarihini ve bot gecikmesini listeler.", usage: ".istatistikler" },
-      { name: ".swlogo", cat: "genel", desc: "Sunucunun logosunu gösterir.", usage: ".swlogo" },
-      { name: ".yardım", cat: "genel", desc: "Kategorili yardım menüsünü butonlarla açar.", usage: ".yardım" },
+    const KOMUTLAR = [
+      // Yeni eklenen komutlar
+      {
+        cmd: '.öneripanel [#panelKanalı] [#hedefKanal]',
+        desc: 'Belirtilen veya mevcut kanala öneri paneli kurar; gelen önerileri seçtiğiniz yetkili/hedef kanala gönderir.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]',
+        desc: 'Belirtilen veya mevcut kanala şikayet paneli kurar; gelen şikayetleri seçtiğiniz yetkili/hedef kanala gönderir.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.destekpanel [#panelKanalı]',
+        desc: 'Etiketlenen kanala veya komutun yazıldığı kanala özel destek talebi (ticket) paneli kurar.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.lock / .kilid',
+        desc: 'Kanalda normal üyelerin mesaj yazmasını ve alt başlık (thread) oluşturmasını kapatır.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.unlock / .kilitac',
+        desc: 'Kilitlenen kanalın mesaj yazma ve alt başlık oluşturma izinlerini geri açar.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.otorol üye @rol',
+        desc: 'Sunucuya yeni katılan normal üyelere otomatik verilecek rolü ayarlar.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.otorol bot @rol',
+        desc: 'Sunucuya yeni eklenen botlara otomatik verilecek rolü ayarlar.',
+        cat: 'moderasyon',
+        isNew: true
+      },
+      {
+        cmd: '.otorol kapat',
+        desc: 'Sunucudaki üye ve bot otorol ayarlarını sıfırlar.',
+        cat: 'moderasyon',
+        isNew: true
+      },
 
-      { name: ".ban", cat: "moderasyon", desc: "Belirtilen üyeyi sunucudan yasaklar.", usage: ".ban @kişi Kural ihlali" },
-      { name: ".kick", cat: "moderasyon", desc: "Belirtilen üyeyi sunucudan atar.", usage: ".kick @kişi Spam" },
-      { name: ".mute", cat: "moderasyon", desc: "Üyeyi belirlenen süre boyunca susturur.", usage: ".mute @kişi 10dk Sohbeti bozma" },
-      { name: ".unmute", cat: "moderasyon", desc: "Üyenin susturmasını kaldırır.", usage: ".unmute @kişi" },
-      { name: ".banaffı", cat: "moderasyon", desc: "Sunucudaki tüm yasakları kaldırır.", usage: ".banaffı" },
-      { name: ".rolver / .rolal", cat: "moderasyon", desc: "Kullanıcıya rol verir veya üzerinden rol alır.", usage: ".rolver @kişi @Üye" },
-      { name: ".sil", cat: "moderasyon", desc: "Kanalda 1 ile 100 arasında mesaj siler.", usage: ".sil 20" },
-      { name: ".nuke", cat: "moderasyon", desc: "Kanalı aynı izinlerle klonlayıp sıfırlar.", usage: ".nuke" },
-      { name: ".küfür-aç / .küfür-kapa", cat: "moderasyon", desc: "Sunucuda küfür engel sistemini açar veya kapatır.", usage: ".küfür-aç" },
-      { name: ".sa-as", cat: "moderasyon", desc: "Selam ('sa') mesajlarına otomatik yanıt sistemini yönetir.", usage: ".sa-as aç" },
-      { name: ".dm", cat: "moderasyon", desc: "Etiketlenen kişiye veya sunucudaki herkese özel mesaj gönderir.", usage: ".dm @kişi Merhaba" },
-      { name: ".öneripanel / .şikayetpanel / .destekpanel", cat: "moderasyon", desc: "Öneri, şikayet veya destek talebi buton panellerini kurar.", usage: ".destekpanel" },
+      // Diğer Moderasyon Komutları
+      { cmd: '.ban @kişi [sebep]', desc: 'Etiketlenen üyeyi sunucudan yasaklar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.kick @kişi [sebep]', desc: 'Etiketlenen üyeyi sunucudan atar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.mute @kişi <süre> [sebep]', desc: 'Üyeyi belirtilen süre boyunca susturur (ör. 10dk, 2 saat).', cat: 'moderasyon', isNew: false },
+      { cmd: '.unmute @kişi', desc: 'Üyenin susturmasını kaldırır.', cat: 'moderasyon', isNew: false },
+      { cmd: '.banaffı', desc: 'Sunucudaki tüm yasakları toplu olarak kaldırır.', cat: 'moderasyon', isNew: false },
+      { cmd: '.rolver @kişi @rol', desc: 'Kullanıcıya belirtilen rolü verir.', cat: 'moderasyon', isNew: false },
+      { cmd: '.rolal @kişi @rol', desc: 'Kullanıcıdan belirtilen rolü alır.', cat: 'moderasyon', isNew: false },
+      { cmd: '.sil <1-100>', desc: 'Kanaldaki son 1 ile 100 arasındaki mesajı temizler.', cat: 'moderasyon', isNew: false },
+      { cmd: '.nuke', desc: 'Kanalı aynı izinlerle sıfırlayıp yeniden oluşturur.', cat: 'moderasyon', isNew: false },
+      { cmd: '.küfür-aç / .küfür-kapa', desc: 'Sunucu içi küfür engelleme korumasını açar veya kapatır.', cat: 'moderasyon', isNew: false },
+      { cmd: '.sa-as aç / kapa', desc: 'Selam veren üyelere otomatik yanıt sistemini ayarlar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.dm @kişi/herkes <mesaj>', desc: 'Belirtilen kişiye veya tüm sunucu üyelerine özel mesaj gönderir.', cat: 'moderasyon', isNew: false },
 
-      { name: ".sayıtut", cat: "eglence", desc: "1 ile 20 arasında sayı tutar; 3 tahmin hakkıyla sohbetten tahmin edilir.", usage: ".sayıtut" },
-      { name: ".zar", cat: "eglence", desc: "1 ile 6 arasında zar atar.", usage: ".zar" },
-      { name: ".şans", cat: "eglence", desc: "Günün şans yüzdesini gösterir.", usage: ".şans" },
-      { name: ".espri", cat: "eglence", desc: "Rastgele bir espri paylaşır.", usage: ".espri" },
+      // Genel & AI
+      { cmd: '.ai <mesaj>', desc: 'Yapay zekâ asistanı ile sohbet eder ve kod/bilgi üretir.', cat: 'genel', isNew: false },
+      { cmd: '.davet [@kişi]', desc: 'Kullanıcının sunucudaki toplam davet sayısını gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.davetlist', desc: 'Sunucuda en çok davet yapan üyeleri sıralar.', cat: 'genel', isNew: false },
+      { cmd: '.davetlink', desc: 'Destek sunucusuna 1 kişi davet edip sınırsız AI almak için özel link üretir.', cat: 'genel', isNew: false },
+      { cmd: '.cekilis <süre> <kazanan> [davetŞartı] <ödül>', desc: 'Davet şartlı veya normal canlı sayaçlı çekiliş başlatır.', cat: 'genel', isNew: false },
+      { cmd: '.afk [sebep]', desc: 'AFK moduna geçer; etiketlendiğinizde sebebinizi bildirir.', cat: 'genel', isNew: false },
+      { cmd: '.pp [@kişi] / .banner [@kişi]', desc: 'Kullanıcının profil fotoğrafını veya bannerını yüksek kalitede gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.ship [@kişi] [@kişi]', desc: 'İki kullanıcı arasındaki uyum oranını hesaplar.', cat: 'genel', isNew: false },
+      { cmd: '.kullanıcı [@kişi]', desc: 'Üyenin hesap ve sunucu bilgilerini gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.istatistikler', desc: 'Sunucu üye, bot ve gecikme istatistiklerini listeler.', cat: 'genel', isNew: false },
+      { cmd: '.yardım', desc: 'Discord içinde butonlu interaktif yardım menüsünü açar.', cat: 'genel', isNew: false },
 
-      { name: ".hizmetler", cat: "hizmet", desc: "Aktif sunucu sayısını ve en yüksek üyeli sunucuyu gösterir.", usage: ".hizmetler" },
-      { name: ".hizmetlersw", cat: "hizmet", desc: "Botun bulunduğu tüm sunucuları ID ve üye sayısıyla listeler.", usage: ".hizmetlersw" },
-      { name: ".aktiflik", cat: "hizmet", desc: "Canlı aktiflik, çalışma süresi ve ping mesajını 3 saniyede bir günceller.", usage: ".aktiflik" },
-      { name: ".botekle", cat: "hizmet", desc: "Bot davet bağlantısını, destek sunucusunu ve web sitesini paylaşır.", usage: ".botekle" },
+      // Eğlence
+      { cmd: '.sayıtut', desc: '1-20 arası sayı tutma oyunu başlatır (3 tahmin hakkı).', cat: 'eglence', isNew: false },
+      { cmd: '.zar', desc: '1 ile 6 arasında rastgele zar atar.', cat: 'eglence', isNew: false },
+      { cmd: '.şans', desc: 'Günlük şans yüzdenizi ölçer.', cat: 'eglence', isNew: false },
+      { cmd: '.espri', desc: 'Rastgele bir espri paylaşır.', cat: 'eglence', isNew: false },
 
-      { name: ".ticket", cat: "sahip", desc: "Bot sahiplerine özel destek paneli kurar.", usage: ".ticket" },
-      { name: ".guard", cat: "sahip", desc: "Guard spam korumasını açar, kapatır veya mesaj limitini ayarlar.", usage: ".guard limit 10" },
-      { name: ".tagayarla", cat: "sahip", desc: "Belirlenen tagı taşıyan üyeleri tarar ve rol verir.", usage: ".tagayarla NVX @TagRol" },
-      { name: ".durumayarla", cat: "sahip", desc: "Özel durum metnine göre otomatik rol kuralı ekler, listeler veya siler.", usage: ".durumayarla nivanexus @Destekçi" },
-      { name: ".yenile", cat: "sahip", desc: "Durum yazısını ve durum kurallarını yeniler.", usage: ".yenile" },
-      { name: ".panel", cat: "sahip", desc: "Bot sahibine DM kontrol panelini gönderir.", usage: ".panel" }
+      // Hizmet & Durum
+      { cmd: '.hizmetler', desc: 'Botun kaç sunucuda aktif olduğunu ve en büyük sunucuyu gösterir.', cat: 'hizmet', isNew: false },
+      { cmd: '.hizmetlersw', desc: 'Botun bulunduğu tüm sunucuları listeler.', cat: 'hizmet', isNew: false },
+      { cmd: '.aktiflik', desc: 'Canlı ping ve çalışma süresi durumunu gösterir.', cat: 'hizmet', isNew: false },
+      { cmd: '.botekle', desc: 'Bot davet bağlantısını ve destek sunucusu linkini paylaşır.', cat: 'hizmet', isNew: false }
     ];
 
-    const catLabels = {
-      genel: "Genel & AI",
-      moderasyon: "Moderasyon",
-      eglence: "Eğlence",
-      hizmet: "Hizmet & Durum",
-      sahip: "Bot Sahibi"
+    const commandsPanel = document.getElementById('commandsPanel');
+    const toggleCommandsBtn = document.getElementById('toggleCommandsBtn');
+    const heroCommandsBtn = document.getElementById('heroCommandsBtn');
+    const navCommandsBtn = document.getElementById('navCommandsBtn');
+    const commandsGrid = document.getElementById('commandsGrid');
+    const commandSearch = document.getElementById('commandSearch');
+    const filterTabs = document.getElementById('filterTabs');
+
+    let aktifKategori = 'hepsi';
+    let aramaMetni = '';
+
+    const kategoriAdlari = {
+      moderasyon: 'Moderasyon',
+      genel: 'Genel & AI',
+      eglence: 'Eğlence',
+      hizmet: 'Hizmet & Durum'
     };
 
-    let activeCat = "hepsi";
-    let query = "";
+    function komutlariRenderEt() {
+      const filtrelenen = KOMUTLAR.filter((item) => {
+        const kategoriUygun =
+          aktifKategori === 'hepsi' ||
+          (aktifKategori === 'yeni' && item.isNew) ||
+          item.cat === aktifKategori;
 
-    const grid = document.getElementById("cmdGrid");
-    const tabs = document.querySelectorAll(".tab");
-    const search = document.getElementById("search");
+        const aramaUygun =
+          !aramaMetni ||
+          item.cmd.toLowerCase().includes(aramaMetni) ||
+          item.desc.toLowerCase().includes(aramaMetni);
 
-    function render() {
-      const filtered = commands.filter((c) => {
-        const catOk = activeCat === "hepsi" || c.cat === activeCat;
-        const q = query.trim().toLowerCase();
-        const textOk =
-          !q ||
-          c.name.toLowerCase().includes(q) ||
-          c.desc.toLowerCase().includes(q) ||
-          c.usage.toLowerCase().includes(q);
-        return catOk && textOk;
+        return kategoriUygun && aramaUygun;
       });
 
-      grid.innerHTML = filtered
+      if (filtrelenen.length === 0) {
+        commandsGrid.innerHTML =
+          '<p style="color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 20px;">Aramanızla eşleşen komut bulunamadı.</p>';
+        return;
+      }
+
+      commandsGrid.innerHTML = filtrelenen
         .map(
-          (c, i) => `
-          <article class="cmd-card" style="animation-delay: ${Math.min(i * 25, 300)}ms">
+          (item) => `
+          <div class="cmd-card">
             <div class="cmd-top">
-              <span class="cmd-name">${c.name}</span>
-              <span class="cmd-cat">${catLabels[c.cat] || c.cat}</span>
+              <code class="cmd-code">${item.cmd}</code>
+              <div class="cmd-badges">
+                ${item.isNew ? '<span class="badge-new">Yeni</span>' : ''}
+                <span class="badge-cat">${kategoriAdlari[item.cat] || item.cat}</span>
+              </div>
             </div>
-            <p class="cmd-desc">${c.desc}</p>
-            <div class="cmd-usage">${c.usage}</div>
-          </article>
+            <p class="cmd-desc">${item.desc}</p>
+            <button type="button" class="copy-btn" onclick="komutKopyala(this, '${item.cmd.split(' ')[0]}')">📋 Kopyala</button>
+          </div>
         `
         )
-        .join("");
+        .join('');
     }
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeCat = tab.dataset.cat;
-        render();
-      });
-    });
-
-    search.addEventListener("input", (e) => {
-      query = e.target.value;
-      render();
-    });
-
-    render();
-
-    // Gerçek Veritabanı (Firebase Realtime Database) + Giren / Çıkan Takibi
-    const FIREBASE_DB_URL = "https://nivanexus-panel-default-rtdb.firebaseio.com";
-    const BASE_URL = FIREBASE_DB_URL.replace(/\/+$/, "");
-    const SUMMARY_URL = `${BASE_URL}/nivanexus_live/summary.json`;
-    const SESSIONS_URL = `${BASE_URL}/nivanexus_live/sessions.json`;
-
-    const ADMIN_USER = "nivanexusmasterskuur";
-    const ADMIN_PASS = "nivanexusms230";
-
-    const visitorId = (() => {
-      const key = "nvx_visitor_id";
-      let id = localStorage.getItem(key);
-      if (!id) {
-        id = `Ziyaretci-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-        localStorage.setItem(key, id);
-      }
-      return id;
-    })();
-
-    const sessionId = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    const sessionUrl = `${BASE_URL}/nivanexus_live/sessions/${sessionId}.json`;
-
-    let dbConnected = Boolean(FIREBASE_DB_URL);
-    let summaryData = { visits: 0, totalSeconds: 0 };
-    let sessionsMap = {};
-    let sessionSeconds = 0;
-    let unsyncedSeconds = 0;
-    let isLoggedIn = false;
-    let hasLeft = false;
-
-    function formatDuration(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const saat = Math.floor(s / 3600);
-      const dk = Math.floor((s % 3600) / 60);
-      const sn = s % 60;
-      if (saat > 0) return `${saat}sa ${dk}dk ${sn}sn`;
-      if (dk > 0) return `${dk}dk ${sn}sn`;
-      return `${sn}sn`;
+    function komutKopyala(btn, metin) {
+      navigator.clipboard.writeText(metin).catch(() => {});
+      const eski = btn.textContent;
+      btn.textContent = '✅ Kopyalandı!';
+      setTimeout(() => {
+        btn.textContent = eski;
+      }, 1400);
     }
 
-    function formatTime(ts) {
-      if (!ts) return "-";
-      return new Date(ts).toLocaleString("tr-TR", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-
-    function getPlatformLabel() {
-      const ua = navigator.userAgent || "";
-      if (/Android/i.test(ua)) return "Android";
-      if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
-      if (/Windows/i.test(ua)) return "Windows";
-      if (/Mac/i.test(ua)) return "macOS";
-      return "Tarayıcı";
-    }
-
-    function renderLogs() {
-      const logList = document.getElementById("visitorLogList");
-      const items = Object.values(sessionsMap || {})
-        .filter((item) => item && typeof item === "object")
-        .sort((a, b) => (b.enteredAt || 0) - (a.enteredAt || 0))
-        .slice(0, 30);
-
-      if (!dbConnected) {
-        logList.innerHTML = '<div class="log-sub">Veritabanı bağlantısı kurulamadı.</div>';
-        return;
-      }
-
-      if (items.length === 0) {
-        logList.innerHTML = '<div class="log-sub">Henüz giriş/çıkış kaydı bulunmuyor.</div>';
-        return;
-      }
-
-      logList.innerHTML = items
-        .map((it) => {
-          const aktifMi = it.status === "girdi" && !it.leftAt;
-          const durumEtiket = aktifMi
-            ? '<span class="tag-in">🟢 GİRDİ (Aktif)</span>'
-            : '<span class="tag-out">🔴 ÇIKTI</span>';
-          const cikisBilgi = it.leftAt ? `Çıkış: ${formatTime(it.leftAt)}` : "Çıkış: Henüz çıkmadı";
-          return `
-            <div class="log-item">
-              <div class="log-top">
-                <span>${it.visitorId || "Ziyaretçi"} • ${it.platform || "Cihaz"}</span>
-                ${durumEtiket}
-              </div>
-              <div class="log-sub">
-                Giriş: ${formatTime(it.enteredAt)} • ${cikisBilgi} • Süre: ${formatDuration(it.durationSeconds || 0)}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function updateDashboardUI() {
-      if (!isLoggedIn) return;
-      const allSessions = Object.values(sessionsMap || {}).filter((x) => x && typeof x === "object");
-      const activeCount = allSessions.filter((x) => x.status === "girdi" && !x.leftAt).length;
-
-      document.getElementById("metricVisits").textContent = String(summaryData.visits || 0);
-      document.getElementById("metricActiveNow").textContent = String(activeCount);
-      document.getElementById("metricTotalTime").textContent = formatDuration(summaryData.totalSeconds || 0);
-      const avg = summaryData.visits > 0 ? Math.round((summaryData.totalSeconds || 0) / summaryData.visits) : 0;
-      document.getElementById("metricAvgTime").textContent = formatDuration(avg);
-      document.getElementById("dbStatusText").textContent = dbConnected
-        ? "🟢 Gerçek veritabanına bağlı (nivanexus-panel-default-rtdb)."
-        : "⚠️ Veritabanı bağlantısı doğrulanamadı.";
-      renderLogs();
-    }
-
-    async function fetchAllDb() {
-      if (!dbConnected) return;
-      const [sumRes, sesRes] = await Promise.all([
-        fetch(SUMMARY_URL, { cache: "no-store" }),
-        fetch(SESSIONS_URL, { cache: "no-store" })
-      ]);
-      if (sumRes.ok) {
-        const s = await sumRes.json();
-        summaryData = {
-          visits: Number(s?.visits) || 0,
-          totalSeconds: Number(s?.totalSeconds) || 0
-        };
-      }
-      if (sesRes.ok) {
-        const m = await sesRes.json();
-        sessionsMap = m && typeof m === "object" ? m : {};
-      }
-    }
-
-    async function saveSummary(nextSum) {
-      if (!dbConnected) return;
-      await fetch(SUMMARY_URL, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          visits: Math.max(0, Math.floor(nextSum.visits)),
-          totalSeconds: Math.max(0, Math.floor(nextSum.totalSeconds)),
-          updatedAt: Date.now()
-        })
-      });
-    }
-
-    async function saveSession(payload, keepalive = false) {
-      if (!dbConnected) return;
-      await fetch(sessionUrl, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        keepalive,
-        body: JSON.stringify(payload)
-      }).catch(() => {});
-    }
-
-    const enteredAt = Date.now();
-
-    async function initVisit() {
-      if (!dbConnected) return;
-      try {
-        await fetchAllDb();
-        summaryData = {
-          visits: (summaryData.visits || 0) + 1,
-          totalSeconds: summaryData.totalSeconds || 0
-        };
-        await saveSummary(summaryData);
-        const sessionObj = {
-          sessionId,
-          visitorId,
-          platform: getPlatformLabel(),
-          status: "girdi",
-          enteredAt,
-          leftAt: null,
-          durationSeconds: 0
-        };
-        sessionsMap[sessionId] = sessionObj;
-        await saveSession(sessionObj, false);
-        updateDashboardUI();
-      } catch {
-        dbConnected = false;
-        updateDashboardUI();
-      }
-    }
-
-    function markLeave(keepalive = true) {
-      if (!dbConnected || hasLeft) return;
-      hasLeft = true;
-      const now = Date.now();
-      const totalSec = Math.max(sessionSeconds, Math.floor((now - enteredAt) / 1000));
-      const leftObj = {
-        sessionId,
-        visitorId,
-        platform: getPlatformLabel(),
-        status: "cikti",
-        enteredAt,
-        leftAt: now,
-        durationSeconds: totalSec
-      };
-      sessionsMap[sessionId] = leftObj;
-      saveSession(leftObj, keepalive);
-    }
-
-    window.addEventListener("pagehide", () => markLeave(true));
-    window.addEventListener("beforeunload", () => markLeave(true));
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        markLeave(true);
-      } else if (document.visibilityState === "visible" && hasLeft && dbConnected) {
-        hasLeft = false;
-        const activeObj = {
-          sessionId,
-          visitorId,
-          platform: getPlatformLabel(),
-          status: "girdi",
-          enteredAt: sessionsMap[sessionId]?.enteredAt || enteredAt,
-          leftAt: null,
-          durationSeconds: sessionSeconds
-        };
-        sessionsMap[sessionId] = activeObj;
-        saveSession(activeObj, false);
-      }
-    });
-
-    setInterval(async () => {
-      sessionSeconds += 1;
-      unsyncedSeconds += 1;
-      summaryData.totalSeconds = (summaryData.totalSeconds || 0) + 1;
-      if (sessionsMap[sessionId]) {
-        sessionsMap[sessionId].durationSeconds = sessionSeconds;
-      }
-      updateDashboardUI();
-
-      if (!dbConnected || unsyncedSeconds < 5) return;
-      const delta = unsyncedSeconds;
-      unsyncedSeconds = 0;
-
-      try {
-        await fetchAllDb();
-        summaryData = {
-          visits: Math.max(summaryData.visits || 0, 1),
-          totalSeconds: (summaryData.totalSeconds || 0) + delta
-        };
-        await saveSummary(summaryData);
-        if (!hasLeft) {
-          await saveSession(
-            {
-              sessionId,
-              visitorId,
-              platform: getPlatformLabel(),
-              status: "girdi",
-              enteredAt,
-              leftAt: null,
-              durationSeconds: sessionSeconds
-            },
-            false
-          );
-        }
-        updateDashboardUI();
-      } catch {}
-    }, 1000);
-
-    initVisit();
-
-    const adminModal = document.getElementById("adminModal");
-    const openAdminBtn = document.getElementById("openAdminBtn");
-    const closeAdminBtn = document.getElementById("closeAdminBtn");
-    const adminLoginForm = document.getElementById("adminLoginForm");
-    const adminDashboard = document.getElementById("adminDashboard");
-    const modalTitle = document.getElementById("modalTitle");
-    const loginError = document.getElementById("loginError");
-
-    function showPanelState() {
-      loginError.textContent = "";
-      if (isLoggedIn) {
-        modalTitle.textContent = "📊 Admin İstatistik & Giriş/Çıkış Paneli";
-        adminLoginForm.style.display = "none";
-        adminDashboard.style.display = "block";
-        updateDashboardUI();
+    function paneliAcVeyaKapat(zorlaAc = false) {
+      const acikMi = commandsPanel.classList.contains('open');
+      if (zorlaAc || !acikMi) {
+        commandsPanel.classList.add('open');
+        toggleCommandsBtn.textContent = '🔼 Komutları Gizle';
+        commandsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } else {
-        modalTitle.textContent = "🛡️ Admin Panel Girişi";
-        adminLoginForm.style.display = "block";
-        adminDashboard.style.display = "none";
+        commandsPanel.classList.remove('open');
+        toggleCommandsBtn.textContent = '📜 Komutları Gör';
       }
     }
 
-    openAdminBtn.addEventListener("click", async () => {
-      showPanelState();
-      adminModal.classList.add("open");
-      adminModal.setAttribute("aria-hidden", "false");
-      if (isLoggedIn && dbConnected) {
-        try {
-          await fetchAllDb();
-          updateDashboardUI();
-        } catch {}
-      }
+    toggleCommandsBtn.addEventListener('click', () => paneliAcVeyaKapat(false));
+    heroCommandsBtn.addEventListener('click', () => {
+      document.getElementById('komutlar').scrollIntoView({ behavior: 'smooth' });
+      paneliAcVeyaKapat(true);
+    });
+    navCommandsBtn.addEventListener('click', () => {
+      document.getElementById('komutlar').scrollIntoView({ behavior: 'smooth' });
+      paneliAcVeyaKapat(true);
     });
 
-    closeAdminBtn.addEventListener("click", () => {
-      adminModal.classList.remove("open");
-      adminModal.setAttribute("aria-hidden", "true");
+    filterTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      aktifKategori = btn.dataset.cat;
+      komutlariRenderEt();
     });
 
-    adminModal.addEventListener("click", (e) => {
-      if (e.target === adminModal) {
-        adminModal.classList.remove("open");
-        adminModal.setAttribute("aria-hidden", "true");
-      }
+    commandSearch.addEventListener('input', (e) => {
+      aramaMetni = e.target.value.toLowerCase().trim();
+      komutlariRenderEt();
     });
 
-    adminLoginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const u = document.getElementById("adminUser").value.trim();
-      const p = document.getElementById("adminPass").value;
-      if (u === ADMIN_USER && p === ADMIN_PASS) {
-        isLoggedIn = true;
-        document.getElementById("adminUser").value = "";
-        document.getElementById("adminPass").value = "";
-        if (dbConnected) {
-          try {
-            await fetchAllDb();
-          } catch {}
-        }
-        showPanelState();
-      } else {
-        loginError.textContent = "Kullanıcı adı veya şifre hatalı.";
-      }
-    });
-
-    document.getElementById("refreshStatsBtn").addEventListener("click", async () => {
-      if (!dbConnected) return;
-      try {
-        await fetchAllDb();
-        updateDashboardUI();
-      } catch {}
-    });
-
-    document.getElementById("resetStatsBtn").addEventListener("click", async () => {
-      summaryData = { visits: 1, totalSeconds: sessionSeconds };
-      sessionsMap = {
-        [sessionId]: {
-          sessionId,
-          visitorId,
-          platform: getPlatformLabel(),
-          status: "girdi",
-          enteredAt,
-          leftAt: null,
-          durationSeconds: sessionSeconds
-        }
-      };
-      unsyncedSeconds = 0;
-      if (dbConnected) {
-        await saveSummary(summaryData);
-        await fetch(SESSIONS_URL, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(sessionsMap)
-        }).catch(() => {});
-      }
-      updateDashboardUI();
-    });
-
-    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
-      isLoggedIn = false;
-      showPanelState();
-    });
-
-    // Kar Yağışı Efekti
-    const canvas = document.getElementById("snowCanvas");
-    const ctx = canvas.getContext("2d");
-    let flakes = [];
-
-    function resizeSnow() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 14000));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.8 + 1,
-        vy: Math.random() * 1.1 + 0.45,
-        vx: Math.random() * 0.6 - 0.3,
-        alpha: Math.random() * 0.65 + 0.25,
-        drift: Math.random() * Math.PI * 2
-      }));
-    }
-
-    function drawSnow() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const f of flakes) {
-        f.drift += 0.015;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.drift) * 0.35;
-
-        if (f.y > canvas.height + 10) {
-          f.y = -10;
-          f.x = Math.random() * canvas.width;
-        }
-        if (f.x > canvas.width + 10) f.x = -10;
-        if (f.x < -10) f.x = canvas.width + 10;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(225, 246, 255, ${f.alpha})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(drawSnow);
-    }
-
-    window.addEventListener("resize", resizeSnow);
-    resizeSnow();
-    drawSnow();
+    komutlariRenderEt();
   </script>
 </body>
 </html>
