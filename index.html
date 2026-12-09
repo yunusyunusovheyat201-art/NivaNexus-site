@@ -3,58 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NivaNexus • Moderasyon Bot, AI Bot, Otorol ve Eğlence Botu</title>
+  <title>NivaNexus 2027 • Moderasyon Bot, AI Bot, Otorol ve Eğlence Botu</title>
   <meta
     name="description"
-    content="NivaNexus Discord botu: gelişmiş moderasyon bot komutları, .ai yapay zekâ sohbet asistanı, üye ve bot ayrı otorol sistemi, kanal kilitleme (.lock) ve eğlence bot mini oyunları."
+    content="NivaNexus 2027 Discord botu: moderasyon bot komutları, .ai yapay zekâ sohbeti, üye ve bot ayrı otorol, kanal kilitleme (.lock) ve eğlence bot özellikleri."
   />
   <meta
     name="keywords"
-    content="nivanexus, moderasyon bot, ai bot, otorol, eğlence bot, discord botu, ticket bot, çekiliş botu"
+    content="nivanexus, moderasyon bot, ai bot, otorol, eğlence bot, discord botu 2027"
   />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://nivanexus.vercel.app/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="tr_TR" />
-  <meta property="og:title" content="NivaNexus • Moderasyon Bot, AI Bot, Otorol ve Eğlence Botu" />
-  <meta
-    property="og:description"
-    content="Moderasyon, yapay zekâ (.ai), üye/bot otorol, kanal kilitleme ve eğlence özelliklerini tek yerde sunan Discord botu."
-  />
-  <meta property="og:url" content="https://nivanexus.vercel.app/" />
-  <meta property="og:image" content="https://nivanexus.vercel.app/logo.png" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NivaNexus",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Discord",
-      "url": "https://nivanexus.vercel.app/",
-      "image": "https://nivanexus.vercel.app/logo.png",
-      "description": "NivaNexus moderasyon bot, yapay zekâ sohbeti, otorol ve eğlence komutları sunan Discord botudur."
-    }
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #050811;
-      --bg-elevated: #0b1120;
-      --card: rgba(15, 23, 42, 0.72);
-      --border: rgba(56, 189, 248, 0.18);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --cyan: #22d3ee;
-      --blue: #0284c7;
+      --bg: #050814;
+      --card: #0c1326;
+      --card-soft: #101933;
+      --border: rgba(56, 189, 248, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --accent: #22d3ee;
+      --accent-2: #0284c7;
+      --glow: rgba(34, 211, 238, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
       --success: #10b981;
       --danger: #f43f5e;
-      --gold: #fbbf24;
+    }
+
+    /* 2027 Hareketli Temalar */
+    body[data-theme="aurora"] {
+      --bg: #070514;
+      --card: #120d29;
+      --card-soft: #191238;
+      --border: rgba(192, 132, 252, 0.22);
+      --border-strong: rgba(192, 132, 252, 0.52);
+      --accent: #c084fc;
+      --accent-2: #6366f1;
+      --glow: rgba(192, 132, 252, 0.28);
+    }
+
+    body[data-theme="solar"] {
+      --bg: #0d0904;
+      --card: #191208;
+      --card-soft: #24190b;
+      --border: rgba(251, 191, 36, 0.22);
+      --border-strong: rgba(251, 191, 36, 0.5);
+      --accent: #fbbf24;
+      --accent-2: #f97316;
+      --glow: rgba(251, 191, 36, 0.26);
     }
 
     * {
@@ -72,36 +72,71 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-size: clamp(14px, 1.05vw, 16px);
+      line-height: 1.55;
       min-height: 100vh;
+      transition: background-color 0.3s ease;
     }
 
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.12), transparent 50%),
-        linear-gradient(180deg, #04070f 0%, #070d1b 55%, #04070f 100%);
-    }
-
-    .grid-overlay {
+    /* Hafif, kasma yapmayan 2027 hareketli arka plan */
+    .motion-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg) 0%, #060a17 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.22;
+      will-change: transform;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      top: -70px;
+      left: -60px;
+      background: var(--accent);
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      bottom: -90px;
+      right: -80px;
+      background: var(--accent-2);
+      animation-delay: -5s;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.28;
+      will-change: transform;
+      animation: scan2027 9s linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
+    }
+
+    @keyframes scan2027 {
+      0% { transform: translate3d(0, -10vh, 0); }
+      100% { transform: translate3d(0, 108vh, 0); }
     }
 
     .container {
-      width: min(1200px, 100% - 32px);
+      width: min(1160px, 100% - 28px);
       margin: 0 auto;
     }
 
@@ -109,8 +144,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      backdrop-filter: blur(18px);
-      background: rgba(5, 8, 17, 0.84);
+      background: rgba(6, 10, 22, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -118,33 +152,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
-      gap: 12px;
-      padding: 8px 0;
+      min-height: 64px;
+      gap: 10px;
+      padding: 6px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
-      font-size: clamp(1.08rem, 2.2vw, 1.3rem);
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
       letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
     .brand-logo-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: #ffffff;
-      padding: 4px;
+      padding: 3px;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
-      border: 1px solid rgba(34, 211, 238, 0.45);
+      border: 1px solid var(--border-strong);
       overflow: hidden;
     }
 
@@ -157,88 +190,81 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       transition: color 0.2s;
-      white-space: nowrap;
     }
 
     .nav-links a:hover {
-      color: var(--cyan);
+      color: var(--accent);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.22s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
       white-space: nowrap;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.32);
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.45);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101c;
+      box-shadow: 0 6px 20px var(--glow);
+    }
+
+    body[data-theme="aurora"] .btn-primary {
+      color: #ffffff;
     }
 
     .btn-glass {
-      background: rgba(15, 23, 42, 0.85);
+      background: var(--card-soft);
       color: var(--text);
       border-color: var(--border-strong);
     }
 
     .btn-glass:hover {
-      background: rgba(34, 211, 238, 0.14);
-      border-color: var(--cyan);
-      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     .btn-admin {
       background: linear-gradient(135deg, #e11d48, #be123c);
       color: #ffffff;
-      border-color: rgba(251, 113, 133, 0.45);
-    }
-
-    .btn-admin:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
     }
 
     .menu-toggle {
       display: none;
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--card-soft);
       color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      width: 42px;
-      height: 42px;
-      font-size: 1.2rem;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
@@ -247,8 +273,8 @@
     .mobile-drawer {
       display: none;
       flex-direction: column;
-      gap: 10px;
-      padding: 14px 0 18px;
+      gap: 8px;
+      padding: 10px 0 16px;
       border-top: 1px solid var(--border);
     }
 
@@ -260,171 +286,216 @@
     .mobile-drawer button {
       width: 100%;
       justify-content: flex-start;
-      text-align: left;
     }
 
+    /* 2027 Tema Barı */
+    .theme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 18px;
+    }
+
+    .theme-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .theme-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .theme-chip {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px var(--glow);
+      animation: chipPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes chipPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    /* Hero */
     .hero {
-      padding: clamp(36px, 6vw, 76px) 0 clamp(32px, 5vw, 58px);
+      padding: clamp(26px, 5vw, 60px) 0 clamp(24px, 4vw, 44px);
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
-      gap: clamp(24px, 4vw, 48px);
+      gap: clamp(20px, 3.5vw, 40px);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .pulse-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-      animation: pulse 1.8s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
+    /* Mobilde aşırı büyük olmayan, dengeli başlık */
     .hero h1 {
-      font-size: clamp(1.95rem, 4.5vw, 3.6rem);
+      font-size: clamp(1.5rem, 3.8vw, 3.1rem);
       font-weight: 800;
-      line-height: 1.14;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 45%, #38bdf8 100%);
+      background: linear-gradient(135deg, var(--accent), #ffffff 55%, var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: clamp(0.96rem, 1.4vw, 1.08rem);
-      max-width: 580px;
-      margin-bottom: 26px;
+      font-size: clamp(0.88rem, 1.25vw, 1rem);
+      max-width: 560px;
+      margin-bottom: 20px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 560px;
+      gap: 10px;
+      max-width: 540px;
     }
 
     .stat-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      backdrop-filter: blur(12px);
+      border-radius: 13px;
+      padding: 11px 12px;
     }
 
     .stat-box strong {
       display: block;
-      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      font-size: clamp(0.92rem, 1.4vw, 1.12rem);
       font-weight: 800;
-      color: var(--cyan);
+      color: var(--accent);
     }
 
     .stat-box span {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
+    /* Bot Vitrin Kartı */
     .bot-showcase {
-      position: relative;
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 15, 32, 0.96));
+      background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: 26px;
-      padding: clamp(22px, 3.5vw, 32px);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 28px);
       text-align: center;
-      box-shadow: 0 24px 64px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
     .bot-avatar-frame {
-      width: clamp(132px, 24vw, 172px);
-      height: clamp(132px, 24vw, 172px);
-      margin: 0 auto 18px;
-      border-radius: 28px;
+      width: clamp(108px, 20vw, 152px);
+      height: clamp(108px, 20vw, 152px);
+      margin: 0 auto 14px;
+      border-radius: 24px;
       background: #ffffff;
-      padding: 12px;
+      padding: 10px;
       display: grid;
       place-items: center;
-      box-shadow:
-        0 0 0 6px rgba(34, 211, 238, 0.14),
-        0 18px 42px rgba(34, 211, 238, 0.3);
+      border: 2px solid var(--accent);
+      animation: floatCard 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
     .bot-avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 16px;
+      border-radius: 14px;
     }
 
     .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      color: #a5f3fc;
-      font-size: 0.78rem;
+      display: inline-block;
+      background: var(--card-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .bot-showcase h3 {
-      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .bot-showcase p {
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
     }
 
     .mini-terminal {
-      background: #03060d;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 14px;
-      padding: 13px 14px;
+      background: #040711;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
       text-align: left;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.75rem, 1.15vw, 0.82rem);
+      font-size: clamp(0.7rem, 1vw, 0.78rem);
       color: #cbd5e1;
       overflow-x: auto;
     }
 
     .mini-terminal .line {
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       white-space: nowrap;
     }
 
@@ -433,91 +504,97 @@
     }
 
     .cmd-accent {
-      color: var(--cyan);
+      color: var(--accent);
       font-weight: 600;
     }
 
+    /* Bölümler */
     .section {
-      padding: clamp(36px, 5vw, 56px) 0;
+      padding: clamp(28px, 4.5vw, 48px) 0;
     }
 
     .section-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 32px;
+      max-width: 640px;
+      margin: 0 auto 24px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.28rem, 2.6vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: clamp(0.86rem, 1.2vw, 0.95rem);
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
     }
 
     .feature-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-      transition: transform 0.22s, border-color 0.22s;
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 14px;
+      font-size: 1.1rem;
+      margin-bottom: 11px;
     }
 
     .feature-card h3 {
-      font-size: 1.08rem;
+      font-size: clamp(0.96rem, 1.3vw, 1.06rem);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .feature-card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
     }
 
+    /* Komutlar */
     .commands-cta-box {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(15, 23, 42, 0.88));
+      background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: clamp(22px, 4vw, 34px);
+      border-radius: 20px;
+      padding: clamp(20px, 3.5vw, 30px);
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+    }
+
+    .commands-cta-box h2 {
+      font-size: clamp(1.22rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
     .commands-panel {
       display: none;
-      background: rgba(9, 14, 28, 0.9);
+      background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: clamp(16px, 3vw, 28px);
-      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: clamp(14px, 2.5vw, 24px);
     }
 
     .commands-panel.open {
@@ -529,66 +606,62 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tab-btn {
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--card-soft);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 10px;
+      padding: 7px 11px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .tab-btn.active,
     .tab-btn:hover {
-      background: rgba(34, 211, 238, 0.16);
-      color: var(--cyan);
-      border-color: var(--cyan);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .search-input {
       background: #040711;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      flex: 1 1 240px;
-      max-width: 100%;
-      font-family: inherit;
-      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      flex: 1 1 220px;
+      font-size: 0.86rem;
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--cyan);
+      border-color: var(--accent);
     }
 
     .commands-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .cmd-card {
-      background: rgba(15, 23, 42, 0.78);
+      background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
@@ -602,45 +675,43 @@
 
     .cmd-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.1);
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--accent);
+      background: rgba(4, 7, 17, 0.75);
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
       word-break: break-word;
     }
 
     .cmd-badges {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .badge-new {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: #059669;
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      text-transform: uppercase;
     }
 
     .badge-cat {
-      background: rgba(148, 163, 184, 0.15);
+      background: rgba(148, 163, 184, 0.16);
       color: #cbd5e1;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 8px;
+      padding: 2px 7px;
+      border-radius: 7px;
     }
 
     .cmd-desc {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.83rem;
     }
 
     .copy-btn {
@@ -648,23 +719,18 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: #cbd5e1;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
-    .copy-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
+    /* Admin Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 18, 0.84);
-      backdrop-filter: blur(8px);
+      background: rgba(3, 8, 18, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -678,24 +744,24 @@
 
     .modal-card {
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       max-height: 88vh;
       overflow-y: auto;
       background: #0c162b;
       border: 1px solid rgba(244, 63, 94, 0.45);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 20px;
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #fb7185;
     }
@@ -704,22 +770,22 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      width: 34px;
-      height: 34px;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
       font-weight: 700;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .form-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-input {
@@ -727,9 +793,9 @@
       background: #060c18;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -738,9 +804,9 @@
       background: linear-gradient(135deg, #e11d48, #be123c);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 11px 16px;
-      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -748,46 +814,46 @@
     .admin-stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
     .admin-metric {
       background: #060c18;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 11px;
+      padding: 10px;
     }
 
     .admin-metric-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .admin-metric-val {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--cyan);
+      color: var(--accent);
     }
 
     .log-list {
       background: #060c18;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      max-height: 220px;
+      border-radius: 11px;
+      padding: 9px;
+      max-height: 200px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .log-item {
-      background: rgba(15, 23, 42, 0.8);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.76rem;
     }
 
     .admin-actions {
@@ -800,19 +866,19 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
-      margin-top: 32px;
+      padding: 24px 0;
+      margin-top: 28px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
     }
 
     .footer-inner {
@@ -820,10 +886,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 920px) {
       .hero {
         grid-template-columns: 1fr;
       }
@@ -841,7 +907,7 @@
 
     @media (max-width: 640px) {
       .container {
-        width: min(1200px, 100% - 24px);
+        width: min(1160px, 100% - 22px);
       }
       .features-grid,
       .commands-grid {
@@ -854,16 +920,18 @@
       .hero-buttons .btn {
         width: 100%;
       }
-      .btn {
-        padding: 11px 14px;
-        font-size: 0.88rem;
+      .orb {
+        display: none;
       }
     }
   </style>
 </head>
-<body>
-  <div class="ambient-bg"></div>
-  <div class="grid-overlay"></div>
+<body data-theme="cyan">
+  <div class="motion-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="scan-line"></div>
+  </div>
 
   <header>
     <div class="container nav-inner">
@@ -871,17 +939,17 @@
         <div class="brand-logo-wrap">
           <img
             src="./logo.png"
-            alt="NivaNexus Moderasyon ve AI Bot Logosu"
+            alt="NivaNexus 2027 Bot Logosu"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
           />
         </div>
-        <span>Niva<span class="gradient-text">Nexus</span></span>
+        <span>Niva<span class="gradient-text">Nexus</span> <small style="font-size:0.68rem;color:var(--accent);">2027</small></span>
       </a>
 
       <nav class="nav-links">
         <a href="#ozellikler">Özellikler</a>
         <a href="#komutlar">Komutlar</a>
-        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Destek Sunucusu</a>
+        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Destek</a>
       </nav>
 
       <div class="nav-actions">
@@ -902,7 +970,7 @@
     <div class="container mobile-drawer" id="mobileDrawer">
       <a href="#ozellikler" class="btn btn-glass">⚡ Özellikler</a>
       <a href="#komutlar" class="btn btn-glass">📜 Komutlar</a>
-      <button type="button" class="btn btn-glass" id="mobileCommandsBtn">🔍 Tüm Komutları Aç</button>
+      <button type="button" class="btn btn-glass" id="mobileCommandsBtn">🔍 Komutları Gör</button>
       <button type="button" class="btn btn-admin" id="openAdminBtnMobile">🔴 Admin Panel</button>
       <a
         href="https://discord.com/oauth2/authorize?client_id=1579098762679287882&scope=bot%20applications.commands&permissions=8866461766385663"
@@ -916,21 +984,31 @@
   </header>
 
   <main class="container">
+    <!-- 2027 Hareketli Tema Seçici -->
+    <div class="theme-bar">
+      <span class="theme-label">✨ 2027 Hareketli Tema:</span>
+      <div class="theme-chips" id="themeChips">
+        <button type="button" class="theme-chip active" data-theme="cyan">2027 Neon Cyan</button>
+        <button type="button" class="theme-chip" data-theme="aurora">2027 Aurora Mor</button>
+        <button type="button" class="theme-chip" data-theme="solar">2027 Solar Altın</button>
+      </div>
+    </div>
+
     <section class="hero">
       <div>
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span>Moderasyon Bot • AI Bot • Otorol • Eğlence Bot</span>
+          <span>2027 Akıcı Sürüm • Önek: .</span>
         </div>
 
         <h1>
-          <span class="gradient-text">NivaNexus</span> ile Moderasyon, AI, Otorol ve Eğlence Bir Arada.
+          <span class="gradient-text">NivaNexus 2027</span> ile Moderasyon, AI, Otorol ve Eğlence.
         </h1>
 
         <p>
-          Sunucuya özel <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket Sistemi</strong>,
-          <strong>Kanal Kilitleme (.lock / .kilid)</strong>, <strong>Üye &amp; Bot Ayrı Otorol</strong>,
-          <strong>Yapay Zekâ (.ai)</strong> ve <strong>Eğlence Bot</strong> komutları tek botta.
+          <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket</strong>,
+          <strong>Kanal Kilitleme (.lock / .kilid)</strong>, <strong>Üye &amp; Bot Otorol</strong> ve
+          <strong>Yapay Zekâ (.ai)</strong> tek botta.
         </p>
 
         <div class="hero-buttons">
@@ -982,83 +1060,69 @@
           />
         </div>
 
-        <div class="verified-badge">⚡ NivaNexus Resmi Logo</div>
+        <div class="verified-badge">⚡ NivaNexus 2027</div>
         <h3>NivaNexus</h3>
-        <p>Moderasyon Bot • AI Bot • Otorol • Eğlence Bot</p>
+        <p>Panel • Otorol • Kanal Kilidi • AI &amp; Eğlence</p>
 
         <div class="mini-terminal">
           <div class="line"><span class="cmd-accent">.öneripanel</span> #kanal #yetkili-kanal</div>
           <div class="line"><span class="cmd-accent">.şikayetpanel</span> #kanal #yetkili-kanal</div>
           <div class="line"><span class="cmd-accent">.otorol</span> üye @Üye &nbsp;|&nbsp; <span class="cmd-accent">.otorol</span> bot @Bot</div>
-          <div class="line"><span class="cmd-accent">.lock</span> &nbsp;/&nbsp; <span class="cmd-accent">.ai</span> &nbsp;/&nbsp; <span class="cmd-accent">.sayıtut</span></div>
+          <div class="line"><span class="cmd-accent">.lock</span> &nbsp;/&nbsp; <span class="cmd-accent">.kilid</span> &nbsp;/&nbsp; <span class="cmd-accent">.ai</span></div>
         </div>
       </div>
     </section>
 
     <section id="ozellikler" class="section">
       <div class="section-head">
-        <h2>Moderasyon, AI, Otorol ve Eğlence Özellikleri</h2>
-        <p>NivaNexus; sunucu güvenliği, yapay zekâ sohbeti, otomatik rol verme ve eğlence komutlarını bir araya getirir.</p>
+        <h2>Öne Çıkan Sistemler</h2>
+        <p>Mobilde kasmayan, hızlı ve sade arayüz ile sunucunu kolayca yönet.</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">💡</div>
           <h3>Öneri &amp; Şikayet Paneli</h3>
-          <p>
-            <code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin kanala kur, gelen kayıtları seçtiğin yetkili kanala düşür.
-          </p>
+          <p><code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin kanala kur, kayıtları yetkili kanalına düşür.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🔒</div>
           <h3>Kanal Kilitleme (.lock)</h3>
-          <p>
-            <code>.lock</code> veya <code>.kilid</code> yazdığında üyelerin mesaj yazmasını ve alt başlık açmasını kapatır; <code>.unlock</code> ile açar.
-          </p>
+          <p><code>.lock</code> veya <code>.kilid</code> ile mesaj ve alt başlık izinlerini kapatır; <code>.unlock</code> ile geri açar.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🎭</div>
           <h3>Üye &amp; Bot Otorol</h3>
-          <p>
-            <code>.otorol üye @rol</code> ve <code>.otorol bot @rol</code> ile üyelere ve botlara ayrı otomatik roller verir.
-          </p>
+          <p><code>.otorol üye @rol</code> ve <code>.otorol bot @rol</code> ile üyelere ve botlara ayrı otomatik roller verir.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🎫</div>
           <h3>Destek Ticket Paneli</h3>
-          <p>
-            <code>.destekpanel</code> ile seçilen veya mevcut kanala destek talebi paneli kurar.
-          </p>
+          <p><code>.destekpanel</code> ile seçilen veya mevcut kanala destek talebi paneli kurar.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🤖</div>
           <h3>AI Bot (.ai) &amp; Davet</h3>
-          <p>
-            <code>.ai</code> ile sohbet et, <code>.davetlink</code> ile destek sunucusuna 1 davet yaparak sınırsız AI şansı yakala.
-          </p>
+          <p><code>.ai</code> ile sohbet et, <code>.davetlink</code> ile destek sunucusuna 1 davetle sınırsız AI şansı yakala.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🎉</div>
           <h3>Eğlence Bot &amp; Çekiliş</h3>
-          <p>
-            <code>.sayıtut</code> (1-20 arası 3 haklı sayı oyunu), <code>.zar</code>, <code>.şans</code>, <code>.espri</code> ve davet şartlı <code>.cekilis</code> komutları.
-          </p>
+          <p><code>.sayıtut</code>, <code>.zar</code>, <code>.şans</code>, <code>.espri</code> ve davet şartlı <code>.cekilis</code> komutları.</p>
         </div>
       </div>
     </section>
 
     <section id="komutlar" class="section">
       <div class="commands-cta-box">
-        <h2 style="font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 800; margin-bottom: 10px;">
-          Tüm Komutları Görüntüle
-        </h2>
-        <p style="color: var(--muted); max-width: 580px; margin: 0 auto 20px; font-size: 0.95rem;">
-          Yeni eklenen panel, otorol ve kanal kilitleme komutları dahil tüm komutları kategoriye göre filtrele.
+        <h2>Tüm Komutları Görüntüle</h2>
+        <p style="color: var(--muted); max-width: 540px; margin: 0 auto 18px; font-size: 0.9rem;">
+          Yeni eklenen panel, otorol ve kanal kilitleme komutları dahil tüm komutları aç.
         </p>
         <button type="button" class="btn btn-primary" id="toggleCommandsBtn">
           📜 Komutları Gör
@@ -1091,9 +1155,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>NivaNexus</strong> • Moderasyon Bot • AI Bot • Otorol • Eğlence Bot</div>
-      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="https://nivanexus.vercel.app" style="color: var(--cyan); text-decoration: none;">nivanexus.vercel.app</a>
+      <div><strong>NivaNexus 2027</strong> • Mobil &amp; Windows Uyumlu</div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="https://nivanexus.vercel.app" style="color: var(--accent); text-decoration: none;">nivanexus.vercel.app</a>
         <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Destek Sunucusu</a>
       </div>
     </div>
@@ -1116,7 +1180,7 @@
           <label class="form-label" for="adminPass">Şifre</label>
           <input class="form-input" id="adminPass" type="password" autocomplete="current-password" required />
         </div>
-        <div id="loginError" style="color: #fb7185; font-size: 0.85rem; margin-bottom: 10px;"></div>
+        <div id="loginError" style="color: #fb7185; font-size: 0.82rem; margin-bottom: 9px;"></div>
         <button class="submit-btn" type="submit">Panele Gir</button>
       </form>
 
@@ -1141,10 +1205,10 @@
         </div>
 
         <div class="log-list" id="visitorLogList">
-          <div style="color: var(--muted); font-size: 0.8rem;">Kayıtlar yükleniyor...</div>
+          <div style="color: var(--muted); font-size: 0.78rem;">Kayıtlar yükleniyor...</div>
         </div>
 
-        <div id="dbStatusText" style="color: var(--muted); font-size: 0.8rem; margin-bottom: 10px;"></div>
+        <div id="dbStatusText" style="color: var(--muted); font-size: 0.78rem; margin-bottom: 9px;"></div>
         <div class="admin-actions">
           <button class="secondary-action" id="refreshStatsBtn" type="button">Yenile</button>
           <button class="secondary-action" id="resetStatsBtn" type="button">Sıfırla</button>
@@ -1155,6 +1219,25 @@
   </div>
 
   <script>
+    // 2027 Tema Seçici
+    const themeChips = document.getElementById('themeChips');
+    const savedTheme = localStorage.getItem('nvx_2027_theme') || 'cyan';
+    document.body.setAttribute('data-theme', savedTheme);
+    themeChips.querySelectorAll('.theme-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.theme === savedTheme);
+    });
+
+    themeChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.theme-chip');
+      if (!chip) return;
+      const theme = chip.dataset.theme;
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('nvx_2027_theme', theme);
+      themeChips.querySelectorAll('.theme-chip').forEach((c) => {
+        c.classList.toggle('active', c === chip);
+      });
+    });
+
     const KOMUTLAR = [
       { cmd: '.öneripanel [#panelKanalı] [#hedefKanal]', desc: 'Öneri panelini belirtilen veya mevcut kanala kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
       { cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]', desc: 'Şikayet panelini belirtilen veya mevcut kanala kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
@@ -1237,7 +1320,7 @@
 
       if (filtrelenen.length === 0) {
         commandsGrid.innerHTML =
-          '<p style="color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 18px;">Aramayla eşleşen komut bulunamadı.</p>';
+          '<p style="color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 16px;">Aramayla eşleşen komut bulunamadı.</p>';
         return;
       }
 
@@ -1264,7 +1347,7 @@
       navigator.clipboard.writeText(metin).catch(() => {});
       const eski = btn.textContent;
       btn.textContent = '✅ Kopyalandı!';
-      setTimeout(() => { btn.textContent = eski; }, 1300);
+      setTimeout(() => { btn.textContent = eski; }, 1200);
     }
 
     function paneliAcVeyaKapat(zorlaAc = false) {
@@ -1318,7 +1401,7 @@
 
     komutlariRenderEt();
 
-    // Firebase Realtime Database Giriş / Çıkış Logları
+    // Hafif Firebase Realtime Database Loglama (15 sn aralıkla, mobilde kasma yapmaz)
     const FIREBASE_DB_URL = 'https://nivanexus-panel-default-rtdb.firebaseio.com';
     const BASE_URL = FIREBASE_DB_URL.replace(/\/+$/, '');
     const SUMMARY_URL = `${BASE_URL}/nivanexus_live/summary.json`;
@@ -1344,7 +1427,6 @@
     let summaryData = { visits: 0, totalSeconds: 0 };
     let sessionsMap = {};
     let sessionSeconds = 0;
-    let unsyncedSeconds = 0;
     let isLoggedIn = false;
     let hasLeft = false;
 
@@ -1383,24 +1465,23 @@
       const items = Object.values(sessionsMap || {})
         .filter((item) => item && typeof item === 'object')
         .sort((a, b) => (b.enteredAt || 0) - (a.enteredAt || 0))
-        .slice(0, 30);
+        .slice(0, 25);
 
       if (!items.length) {
-        logList.innerHTML = '<div style="color: var(--muted); font-size: 0.8rem;">Henüz giriş/çıkış kaydı yok.</div>';
+        logList.innerHTML = '<div style="color: var(--muted); font-size: 0.78rem;">Henüz giriş/çıkış kaydı yok.</div>';
         return;
       }
 
       logList.innerHTML = items
         .map((it) => {
           const aktifMi = it.status === 'girdi' && !it.leftAt;
-          const durumText = aktifMi ? '🟢 GİRDİ' : '🔴 ÇIKTI';
           return `
             <div class="log-item">
               <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;">
                 <span>${it.visitorId || 'Ziyaretçi'} • ${it.platform || 'Cihaz'}</span>
-                <span>${durumText}</span>
+                <span>${aktifMi ? '🟢 GİRDİ' : '🔴 ÇIKTI'}</span>
               </div>
-              <div style="color:var(--muted);font-size:0.74rem;">
+              <div style="color:var(--muted);font-size:0.72rem;">
                 Giriş: ${formatTime(it.enteredAt)} • ${it.leftAt ? `Çıkış: ${formatTime(it.leftAt)}` : 'Aktif'} • Süre: ${formatDuration(it.durationSeconds || 0)}
               </div>
             </div>
@@ -1421,7 +1502,7 @@
       document.getElementById('metricAvgTime').textContent = formatDuration(avg);
       document.getElementById('dbStatusText').textContent = dbConnected
         ? '🟢 Firebase Realtime Database bağlı.'
-        : '⚠️ Veritabanı bağlantısı kurulamadı.';
+        : '⚠️ Bağlantı kurulamadı.';
       renderLogs();
     }
 
@@ -1451,7 +1532,7 @@
           totalSeconds: Math.max(0, Math.floor(nextSum.totalSeconds)),
           updatedAt: Date.now()
         })
-      });
+      }).catch(() => {});
     }
 
     async function saveSession(payload, keepalive = false) {
@@ -1481,10 +1562,8 @@
         };
         sessionsMap[sessionId] = sessionObj;
         await saveSession(sessionObj, false);
-        updateDashboardUI();
       } catch {
         dbConnected = false;
-        updateDashboardUI();
       }
     }
 
@@ -1507,7 +1586,6 @@
     }
 
     window.addEventListener('pagehide', () => markLeave(true));
-    window.addEventListener('beforeunload', () => markLeave(true));
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         markLeave(true);
@@ -1528,37 +1606,23 @@
     });
 
     setInterval(async () => {
-      sessionSeconds += 1;
-      unsyncedSeconds += 1;
-      summaryData.totalSeconds = (summaryData.totalSeconds || 0) + 1;
-      if (sessionsMap[sessionId]) sessionsMap[sessionId].durationSeconds = sessionSeconds;
-      updateDashboardUI();
-
-      if (!dbConnected || unsyncedSeconds < 5) return;
-      const delta = unsyncedSeconds;
-      unsyncedSeconds = 0;
-
-      try {
-        await fetchAllDb();
-        summaryData = {
-          visits: Math.max(summaryData.visits || 0, 1),
-          totalSeconds: (summaryData.totalSeconds || 0) + delta
-        };
-        await saveSummary(summaryData);
-        if (!hasLeft) {
-          await saveSession({
-            sessionId,
-            visitorId,
-            platform: getPlatformLabel(),
-            status: 'girdi',
-            enteredAt,
-            leftAt: null,
-            durationSeconds: sessionSeconds
-          });
-        }
-        updateDashboardUI();
-      } catch {}
-    }, 1000);
+      if (document.visibilityState === 'hidden') return;
+      sessionSeconds = Math.floor((Date.now() - enteredAt) / 1000);
+      if (sessionsMap[sessionId] && !hasLeft) {
+        sessionsMap[sessionId].durationSeconds = sessionSeconds;
+      }
+      if (isLoggedIn) updateDashboardUI();
+      if (!dbConnected || hasLeft) return;
+      await saveSession({
+        sessionId,
+        visitorId,
+        platform: getPlatformLabel(),
+        status: 'girdi',
+        enteredAt,
+        leftAt: null,
+        durationSeconds: sessionSeconds
+      });
+    }, 15000);
 
     initVisit();
 
@@ -1641,7 +1705,6 @@
           durationSeconds: sessionSeconds
         }
       };
-      unsyncedSeconds = 0;
       if (dbConnected) {
         await saveSummary(summaryData);
         await fetch(SESSIONS_URL, {
