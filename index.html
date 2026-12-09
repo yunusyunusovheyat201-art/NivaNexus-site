@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NivaNexus 2027 • Moderasyon Bot, AI Bot, Otorol ve Eğlence Botu</title>
+  <meta name="google-site-verification" content="9_9OdWLNh9qVNb7s9UIO_buCus7gb3KljatQegI3_LM" />
+  <title>NivaNexus 2027 • Discord Moderasyon Bot, AI Bot, Otorol ve Eğlence Botu</title>
   <meta
     name="description"
-    content="NivaNexus 2027 Discord botu: moderasyon bot komutları, .ai yapay zekâ sohbeti, üye ve bot ayrı otorol, kanal kilitleme (.lock) ve eğlence bot özellikleri."
+    content="NivaNexus 2027 Discord botu: Discord moderasyon bot komutları, .ai yapay zekâ sohbeti, üye ve bot ayrı otorol, kanal kilitleme (.lock) ve eğlence bot özellikleri."
   />
   <meta
     name="keywords"
-    content="nivanexus, moderasyon bot, ai bot, otorol, eğlence bot, discord botu 2027"
+    content="nivanexus, discord bot, discord moderasyon bot, ai bot, otorol, eğlence bot, discord botu 2027"
   />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://nivanexus.vercel.app/" />
@@ -20,41 +21,17 @@
 
   <style>
     :root {
-      --bg: #050814;
-      --card: #0c1326;
-      --card-soft: #101933;
-      --border: rgba(56, 189, 248, 0.2);
-      --border-strong: rgba(56, 189, 248, 0.48);
-      --accent: #22d3ee;
+      --bg: #050915;
+      --card: #0c1428;
+      --card-soft: #111b36;
+      --border: rgba(125, 211, 252, 0.2);
+      --border-strong: rgba(125, 211, 252, 0.48);
+      --accent: #38bdf8;
       --accent-2: #0284c7;
-      --glow: rgba(34, 211, 238, 0.28);
+      --glow: rgba(56, 189, 248, 0.26);
       --text: #f8fafc;
       --muted: #94a3b8;
       --success: #10b981;
-      --danger: #f43f5e;
-    }
-
-    /* 2027 Hareketli Temalar */
-    body[data-theme="aurora"] {
-      --bg: #070514;
-      --card: #120d29;
-      --card-soft: #191238;
-      --border: rgba(192, 132, 252, 0.22);
-      --border-strong: rgba(192, 132, 252, 0.52);
-      --accent: #c084fc;
-      --accent-2: #6366f1;
-      --glow: rgba(192, 132, 252, 0.28);
-    }
-
-    body[data-theme="solar"] {
-      --bg: #0d0904;
-      --card: #191208;
-      --card-soft: #24190b;
-      --border: rgba(251, 191, 36, 0.22);
-      --border-strong: rgba(251, 191, 36, 0.5);
-      --accent: #fbbf24;
-      --accent-2: #f97316;
-      --glow: rgba(251, 191, 36, 0.26);
     }
 
     * {
@@ -75,64 +52,37 @@
       font-size: clamp(14px, 1.05vw, 16px);
       line-height: 1.55;
       min-height: 100vh;
-      transition: background-color 0.3s ease;
     }
 
-    /* Hafif, kasma yapmayan 2027 hareketli arka plan */
-    .motion-bg {
+    /* 2027 + Hafif Yeni Yıl Kar Yağışı (kasma yapmayan, sade) */
+    .winter-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       overflow: hidden;
-      background: linear-gradient(180deg, var(--bg) 0%, #060a17 100%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(2, 132, 199, 0.14), transparent 45%),
+        linear-gradient(180deg, #050915 0%, #070e1f 60%, #040812 100%);
     }
 
-    .orb {
+    .flake {
       position: absolute;
+      top: -12px;
       border-radius: 50%;
-      filter: blur(55px);
-      opacity: 0.22;
+      background: rgba(240, 249, 255, 0.72);
       will-change: transform;
-      animation: drift 14s ease-in-out infinite alternate;
+      animation: snowFall linear infinite;
     }
 
-    .orb-1 {
-      width: 320px;
-      height: 320px;
-      top: -70px;
-      left: -60px;
-      background: var(--accent);
-    }
-
-    .orb-2 {
-      width: 360px;
-      height: 360px;
-      bottom: -90px;
-      right: -80px;
-      background: var(--accent-2);
-      animation-delay: -5s;
-    }
-
-    .scan-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.28;
-      will-change: transform;
-      animation: scan2027 9s linear infinite;
-    }
-
-    @keyframes drift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
-    }
-
-    @keyframes scan2027 {
-      0% { transform: translate3d(0, -10vh, 0); }
-      100% { transform: translate3d(0, 108vh, 0); }
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -16px, 0);
+      }
+      100% {
+        transform: translate3d(18px, 105vh, 0);
+      }
     }
 
     .container {
@@ -144,7 +94,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(6, 10, 22, 0.94);
+      background: rgba(6, 11, 24, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -237,10 +187,6 @@
       box-shadow: 0 6px 20px var(--glow);
     }
 
-    body[data-theme="aurora"] .btn-primary {
-      color: #ffffff;
-    }
-
     .btn-glass {
       background: var(--card-soft);
       color: var(--text);
@@ -288,59 +234,8 @@
       justify-content: flex-start;
     }
 
-    /* 2027 Tema Barı */
-    .theme-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-top: 18px;
-    }
-
-    .theme-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .theme-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .theme-chip {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .theme-chip.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 12px var(--glow);
-      animation: chipPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes chipPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    /* Hero */
     .hero {
-      padding: clamp(26px, 5vw, 60px) 0 clamp(24px, 4vw, 44px);
+      padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 4vw, 44px);
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
@@ -368,7 +263,6 @@
       background: var(--success);
     }
 
-    /* Mobilde aşırı büyük olmayan, dengeli başlık */
     .hero h1 {
       font-size: clamp(1.5rem, 3.8vw, 3.1rem);
       font-weight: 800;
@@ -378,7 +272,7 @@
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, var(--accent), #ffffff 55%, var(--accent-2));
+      background: linear-gradient(135deg, #bae6fd, var(--accent) 50%, #7dd3fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -423,7 +317,6 @@
       color: var(--muted);
     }
 
-    /* Bot Vitrin Kartı */
     .bot-showcase {
       background: var(--card);
       border: 1px solid var(--border-strong);
@@ -508,7 +401,6 @@
       font-weight: 600;
     }
 
-    /* Bölümler */
     .section {
       padding: clamp(28px, 4.5vw, 48px) 0;
     }
@@ -573,7 +465,6 @@
       font-size: 0.84rem;
     }
 
-    /* Komutlar */
     .commands-cta-box {
       background: var(--card);
       border: 1px solid var(--border-strong);
@@ -726,7 +617,6 @@
       cursor: pointer;
     }
 
-    /* Admin Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -920,18 +810,11 @@
       .hero-buttons .btn {
         width: 100%;
       }
-      .orb {
-        display: none;
-      }
     }
   </style>
 </head>
-<body data-theme="cyan">
-  <div class="motion-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="scan-line"></div>
-  </div>
+<body>
+  <div class="winter-bg" id="winterBg"></div>
 
   <header>
     <div class="container nav-inner">
@@ -939,7 +822,7 @@
         <div class="brand-logo-wrap">
           <img
             src="./logo.png"
-            alt="NivaNexus 2027 Bot Logosu"
+            alt="NivaNexus 2027 Discord Bot Logosu"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
           />
         </div>
@@ -949,7 +832,7 @@
       <nav class="nav-links">
         <a href="#ozellikler">Özellikler</a>
         <a href="#komutlar">Komutlar</a>
-        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Destek</a>
+        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener">Discord Sunucusu</a>
       </nav>
 
       <div class="nav-actions">
@@ -961,7 +844,7 @@
           rel="noopener"
           class="btn btn-primary desktop-only"
         >
-          + Ekle
+          + Discord'a Ekle
         </a>
         <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Menü">☰</button>
       </div>
@@ -978,37 +861,27 @@
         rel="noopener"
         class="btn btn-primary"
       >
-        + Botu Sunucuna Ekle
+        + Discord Botunu Sunucuna Ekle
       </a>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2027 Hareketli Tema Seçici -->
-    <div class="theme-bar">
-      <span class="theme-label">✨ 2027 Hareketli Tema:</span>
-      <div class="theme-chips" id="themeChips">
-        <button type="button" class="theme-chip active" data-theme="cyan">2027 Neon Cyan</button>
-        <button type="button" class="theme-chip" data-theme="aurora">2027 Aurora Mor</button>
-        <button type="button" class="theme-chip" data-theme="solar">2027 Solar Altın</button>
-      </div>
-    </div>
-
     <section class="hero">
       <div>
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span>2027 Akıcı Sürüm • Önek: .</span>
+          <span>2027 Yeni Yıl Sürümü • Discord Botu • Önek: .</span>
         </div>
 
         <h1>
-          <span class="gradient-text">NivaNexus 2027</span> ile Moderasyon, AI, Otorol ve Eğlence.
+          <span class="gradient-text">NivaNexus 2027</span> Discord Botu ile Moderasyon, AI, Otorol ve Eğlence.
         </h1>
 
         <p>
-          <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket</strong>,
+          Discord sunucuların için <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket</strong>,
           <strong>Kanal Kilitleme (.lock / .kilid)</strong>, <strong>Üye &amp; Bot Otorol</strong> ve
-          <strong>Yapay Zekâ (.ai)</strong> tek botta.
+          <strong>Yapay Zekâ (.ai)</strong> tek Discord botunda.
         </p>
 
         <div class="hero-buttons">
@@ -1018,7 +891,7 @@
             rel="noopener"
             class="btn btn-primary"
           >
-            🚀 Botu Sunucuna Ekle
+            🚀 Discord Botunu Sunucuna Ekle
           </a>
 
           <button type="button" class="btn btn-glass" id="heroCommandsBtn">
@@ -1031,13 +904,13 @@
             rel="noopener"
             class="btn btn-glass"
           >
-            💬 Destek Sunucusu
+            💬 Discord Destek Sunucusu
           </a>
         </div>
 
         <div class="hero-stats">
           <div class="stat-box">
-            <strong>Moderasyon &amp; AI</strong>
+            <strong>Discord Moderasyon &amp; AI</strong>
             <span>Akıllı Sistemler</span>
           </div>
           <div class="stat-box">
@@ -1055,14 +928,14 @@
         <div class="bot-avatar-frame">
           <img
             src="./logo.png"
-            alt="NivaNexus Bot Logosu"
+            alt="NivaNexus Discord Bot Logosu"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
           />
         </div>
 
-        <div class="verified-badge">⚡ NivaNexus 2027</div>
+        <div class="verified-badge">⚡ NivaNexus 2027 Discord Botu</div>
         <h3>NivaNexus</h3>
-        <p>Panel • Otorol • Kanal Kilidi • AI &amp; Eğlence</p>
+        <p>Discord Panel • Otorol • Kanal Kilidi • AI &amp; Eğlence</p>
 
         <div class="mini-terminal">
           <div class="line"><span class="cmd-accent">.öneripanel</span> #kanal #yetkili-kanal</div>
@@ -1075,15 +948,15 @@
 
     <section id="ozellikler" class="section">
       <div class="section-head">
-        <h2>Öne Çıkan Sistemler</h2>
-        <p>Mobilde kasmayan, hızlı ve sade arayüz ile sunucunu kolayca yönet.</p>
+        <h2>Öne Çıkan Discord Bot Sistemleri</h2>
+        <p>Mobilde kasmayan, hızlı ve sade 2027 arayüzü ile Discord sunucunu kolayca yönet.</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">💡</div>
           <h3>Öneri &amp; Şikayet Paneli</h3>
-          <p><code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin kanala kur, kayıtları yetkili kanalına düşür.</p>
+          <p><code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin Discord kanalına kur, kayıtları yetkili kanalına düşür.</p>
         </div>
 
         <div class="feature-card">
@@ -1095,7 +968,7 @@
         <div class="feature-card">
           <div class="feature-icon">🎭</div>
           <h3>Üye &amp; Bot Otorol</h3>
-          <p><code>.otorol üye @rol</code> ve <code>.otorol bot @rol</code> ile üyelere ve botlara ayrı otomatik roller verir.</p>
+          <p><code>.otorol üye @rol</code> ve <code>.otorol bot @rol</code> ile Discord'a gelen üyelere ve botlara ayrı otomatik roller verir.</p>
         </div>
 
         <div class="feature-card">
@@ -1107,7 +980,7 @@
         <div class="feature-card">
           <div class="feature-icon">🤖</div>
           <h3>AI Bot (.ai) &amp; Davet</h3>
-          <p><code>.ai</code> ile sohbet et, <code>.davetlink</code> ile destek sunucusuna 1 davetle sınırsız AI şansı yakala.</p>
+          <p><code>.ai</code> ile sohbet et, <code>.davetlink</code> ile Discord destek sunucusuna 1 davetle sınırsız AI şansı yakala.</p>
         </div>
 
         <div class="feature-card">
@@ -1120,7 +993,7 @@
 
     <section id="komutlar" class="section">
       <div class="commands-cta-box">
-        <h2>Tüm Komutları Görüntüle</h2>
+        <h2>Tüm Discord Komutlarını Görüntüle</h2>
         <p style="color: var(--muted); max-width: 540px; margin: 0 auto 18px; font-size: 0.9rem;">
           Yeni eklenen panel, otorol ve kanal kilitleme komutları dahil tüm komutları aç.
         </p>
@@ -1155,10 +1028,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>NivaNexus 2027</strong> • Mobil &amp; Windows Uyumlu</div>
+      <div><strong>NivaNexus 2027</strong> • Discord Botu • Mobil &amp; Windows Uyumlu</div>
       <div style="display: flex; gap: 14px; flex-wrap: wrap;">
         <a href="https://nivanexus.vercel.app" style="color: var(--accent); text-decoration: none;">nivanexus.vercel.app</a>
-        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Destek Sunucusu</a>
+        <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Discord Destek Sunucusu</a>
       </div>
     </div>
   </footer>
@@ -1219,37 +1092,37 @@
   </div>
 
   <script>
-    // 2027 Tema Seçici
-    const themeChips = document.getElementById('themeChips');
-    const savedTheme = localStorage.getItem('nvx_2027_theme') || 'cyan';
-    document.body.setAttribute('data-theme', savedTheme);
-    themeChips.querySelectorAll('.theme-chip').forEach((chip) => {
-      chip.classList.toggle('active', chip.dataset.theme === savedTheme);
-    });
-
-    themeChips.addEventListener('click', (e) => {
-      const chip = e.target.closest('.theme-chip');
-      if (!chip) return;
-      const theme = chip.dataset.theme;
-      document.body.setAttribute('data-theme', theme);
-      localStorage.setItem('nvx_2027_theme', theme);
-      themeChips.querySelectorAll('.theme-chip').forEach((c) => {
-        c.classList.toggle('active', c === chip);
-      });
-    });
+    // Hafif, kasma yapmayan 2027 yeni yıl kar yağışı
+    (() => {
+      const winterBg = document.getElementById('winterBg');
+      if (!winterBg) return;
+      const count = window.innerWidth < 640 ? 14 : 24;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const size = 2 + (i % 3);
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${(i * 100) / count}%`;
+        flake.style.opacity = String(0.25 + ((i % 4) * 0.14));
+        flake.style.animationDuration = `${8 + (i % 7)}s`;
+        flake.style.animationDelay = `${-(i % 8)}s`;
+        winterBg.appendChild(flake);
+      }
+    })();
 
     const KOMUTLAR = [
-      { cmd: '.öneripanel [#panelKanalı] [#hedefKanal]', desc: 'Öneri panelini belirtilen veya mevcut kanala kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]', desc: 'Şikayet panelini belirtilen veya mevcut kanala kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
+      { cmd: '.öneripanel [#panelKanalı] [#hedefKanal]', desc: 'Öneri panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
+      { cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]', desc: 'Şikayet panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
       { cmd: '.destekpanel [#panelKanalı]', desc: 'Destek talebi panelini etiketlenen veya mevcut kanala kurar.', cat: 'moderasyon', isNew: true },
       { cmd: '.lock / .kilid', desc: 'Kanalda üyelerin mesaj yazmasını ve alt başlık açmasını kapatır.', cat: 'moderasyon', isNew: true },
       { cmd: '.unlock / .kilitac', desc: 'Kilitli kanalın mesaj ve alt başlık izinlerini geri açar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.otorol üye @rol', desc: 'Sunucuya katılan normal üyelere otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.otorol bot @rol', desc: 'Sunucuya eklenen botlara otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
+      { cmd: '.otorol üye @rol', desc: 'Discord sunucusuna katılan normal üyelere otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
+      { cmd: '.otorol bot @rol', desc: 'Discord sunucusuna eklenen botlara otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
       { cmd: '.otorol kapat', desc: 'Sunucudaki üye ve bot otorol ayarlarını kapatır.', cat: 'moderasyon', isNew: true },
 
-      { cmd: '.ban @kişi [sebep]', desc: 'Üyeyi sunucudan yasaklar.', cat: 'moderasyon', isNew: false },
-      { cmd: '.kick @kişi [sebep]', desc: 'Üyeyi sunucudan atar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.ban @kişi [sebep]', desc: 'Üyeyi Discord sunucusundan yasaklar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.kick @kişi [sebep]', desc: 'Üyeyi Discord sunucusundan atar.', cat: 'moderasyon', isNew: false },
       { cmd: '.mute @kişi <süre> [sebep]', desc: 'Üyeyi belirtilen süre boyunca susturur.', cat: 'moderasyon', isNew: false },
       { cmd: '.unmute @kişi', desc: 'Üyenin susturmasını kaldırır.', cat: 'moderasyon', isNew: false },
       { cmd: '.banaffı', desc: 'Tüm yasakları kaldırır.', cat: 'moderasyon', isNew: false },
@@ -1262,12 +1135,12 @@
       { cmd: '.dm @kişi/herkes <mesaj>', desc: 'Kişiye veya sunucudaki herkese özel mesaj gönderir.', cat: 'moderasyon', isNew: false },
 
       { cmd: '.ai <mesaj>', desc: 'Yapay zekâ ile sohbet eder.', cat: 'genel', isNew: false },
-      { cmd: '.davet [@kişi]', desc: 'Kişinin sunucudaki davet sayısını gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.davet [@kişi]', desc: 'Kişinin Discord sunucusundaki davet sayısını gösterir.', cat: 'genel', isNew: false },
       { cmd: '.davetlist', desc: 'En çok davet yapan üyeleri sıralar.', cat: 'genel', isNew: false },
-      { cmd: '.davetlink', desc: 'Destek sunucusuna 1 davetle sınırsız AI için özel link üretir.', cat: 'genel', isNew: false },
+      { cmd: '.davetlink', desc: 'Discord destek sunucusuna 1 davetle sınırsız AI için özel link üretir.', cat: 'genel', isNew: false },
       { cmd: '.cekilis <süre> <kazanan> [davetŞartı] <ödül>', desc: 'Davet şartlı veya normal çekiliş başlatır.', cat: 'genel', isNew: false },
       { cmd: '.afk [sebep]', desc: 'AFK moduna geçer.', cat: 'genel', isNew: false },
-      { cmd: '.pp [@kişi] / .banner [@kişi]', desc: 'Avatar veya banner gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.pp [@kişi] / .banner [@kişi]', desc: 'Discord avatar veya banner gösterir.', cat: 'genel', isNew: false },
       { cmd: '.ship [@kişi] [@kişi]', desc: 'Uyum kartı oluşturur.', cat: 'genel', isNew: false },
       { cmd: '.kullanıcı [@kişi]', desc: 'Kullanıcı bilgilerini gösterir.', cat: 'genel', isNew: false },
       { cmd: '.istatistikler', desc: 'Sunucu istatistiklerini gösterir.', cat: 'genel', isNew: false },
@@ -1278,10 +1151,10 @@
       { cmd: '.şans', desc: 'Şans oranını gösterir.', cat: 'eglence', isNew: false },
       { cmd: '.espri', desc: 'Rastgele espri paylaşır.', cat: 'eglence', isNew: false },
 
-      { cmd: '.hizmetler', desc: 'Aktif sunucu sayısını ve en büyük sunucuyu gösterir.', cat: 'hizmet', isNew: false },
+      { cmd: '.hizmetler', desc: 'Botun aktif olduğu Discord sunucu sayısını ve en büyük sunucuyu gösterir.', cat: 'hizmet', isNew: false },
       { cmd: '.hizmetlersw', desc: 'Botun bulunduğu sunucuları listeler.', cat: 'hizmet', isNew: false },
       { cmd: '.aktiflik', desc: 'Canlı aktiflik ve ping durumunu gösterir.', cat: 'hizmet', isNew: false },
-      { cmd: '.botekle', desc: 'Bot davet ve destek bağlantılarını paylaşır.', cat: 'hizmet', isNew: false }
+      { cmd: '.botekle', desc: 'Discord bot davet ve destek bağlantılarını paylaşır.', cat: 'hizmet', isNew: false }
     ];
 
     const commandsPanel = document.getElementById('commandsPanel');
@@ -1401,7 +1274,7 @@
 
     komutlariRenderEt();
 
-    // Hafif Firebase Realtime Database Loglama (15 sn aralıkla, mobilde kasma yapmaz)
+    // Firebase Realtime Database Loglama
     const FIREBASE_DB_URL = 'https://nivanexus-panel-default-rtdb.firebaseio.com';
     const BASE_URL = FIREBASE_DB_URL.replace(/\/+$/, '');
     const SUMMARY_URL = `${BASE_URL}/nivanexus_live/summary.json`;
