@@ -880,6 +880,7 @@
 
         <p>
           Discord sunucuların için <strong>Öneri &amp; Şikayet Panelleri</strong>, <strong>Destek Ticket</strong>,
+          <strong>Gelen-Giden &amp; Hoşgeldin</strong>, <strong>Davet Sistemi</strong>,
           <strong>Kanal Kilitleme (.lock / .kilid)</strong>, <strong>Üye &amp; Bot Otorol</strong> ve
           <strong>Yapay Zekâ (.ai)</strong> tek Discord botunda.
         </p>
@@ -914,8 +915,8 @@
             <span>Akıllı Sistemler</span>
           </div>
           <div class="stat-box">
-            <strong>Otorol</strong>
-            <span>Üye &amp; Bot Ayrı</span>
+            <strong>Otorol &amp; Hoşgeldin</strong>
+            <span>Davet Sistemi Aktif</span>
           </div>
           <div class="stat-box">
             <strong>Eğlence Bot</strong>
@@ -935,13 +936,13 @@
 
         <div class="verified-badge">⚡ NivaNexus 2027 Discord Botu</div>
         <h3>NivaNexus</h3>
-        <p>Discord Panel • Otorol • Kanal Kilidi • AI &amp; Eğlence</p>
+        <p>Discord Panel • Hoşgeldin &amp; Davet • Otorol • Kanal Kilidi • AI</p>
 
         <div class="mini-terminal">
+          <div class="line"><span class="cmd-accent">.gelen-giden</span> kur #kanal &nbsp;|&nbsp; <span class="cmd-accent">.gelen-giden</span> kapat</div>
           <div class="line"><span class="cmd-accent">.öneripanel</span> #kanal #yetkili-kanal</div>
-          <div class="line"><span class="cmd-accent">.şikayetpanel</span> #kanal #yetkili-kanal</div>
           <div class="line"><span class="cmd-accent">.otorol</span> üye @Üye &nbsp;|&nbsp; <span class="cmd-accent">.otorol</span> bot @Bot</div>
-          <div class="line"><span class="cmd-accent">.lock</span> &nbsp;/&nbsp; <span class="cmd-accent">.kilid</span> &nbsp;/&nbsp; <span class="cmd-accent">.ai</span></div>
+          <div class="line"><span class="cmd-accent">.lock</span> &nbsp;/&nbsp; <span class="cmd-accent">.davet</span> &nbsp;/&nbsp; <span class="cmd-accent">.ai</span></div>
         </div>
       </div>
     </section>
@@ -949,14 +950,14 @@
     <section id="ozellikler" class="section">
       <div class="section-head">
         <h2>Öne Çıkan Discord Bot Sistemleri</h2>
-        <p>Mobilde kasmayan, hızlı ve sade 2027 arayüzü ile Discord sunucunu kolayca yönet.</p>
+        <p>Mobilde kasmayan, hızlı ve sade 2027 arayüzü ile Discord sunucunu kolayca yönet. BOTDAKİ BÜTÜN KOMUTLAR BEDAVADIR</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">💡</div>
-          <h3>Öneri &amp; Şikayet Paneli</h3>
-          <p><code>.öneripanel</code> ve <code>.şikayetpanel</code> ile paneli istediğin Discord kanalına kur, kayıtları yetkili kanalına düşür.</p>
+          <div class="feature-icon">👋</div>
+          <h3>Hoşgeldin &amp; Davet Sistemi</h3>
+          <p><code>.gelen-giden kur #kanal</code> ile fotolu hoşgeldin mesajı ve davet sistemi botta aktif; <code>.davet</code>, <code>.davetlist</code> ve <code>.davetlink</code> komutlarıyla davet takibi yapılır.</p>
         </div>
 
         <div class="feature-card">
@@ -972,15 +973,15 @@
         </div>
 
         <div class="feature-card">
-          <div class="feature-icon">🎫</div>
-          <h3>Destek Ticket Paneli</h3>
-          <p><code>.destekpanel</code> ile seçilen veya mevcut kanala destek talebi paneli kurar.</p>
+          <div class="feature-icon">💡</div>
+          <h3>Öneri, Şikayet &amp; Destek Paneli</h3>
+          <p><code>.öneripanel</code>, <code>.şikayetpanel</code> ve <code>.destekpanel</code> ile panelleri kur, kayıtları yetkili kanalına düşür.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🤖</div>
-          <h3>AI Bot (.ai) &amp; Davet</h3>
-          <p><code>.ai</code> ile sohbet et, <code>.davetlink</code> ile Discord destek sunucusuna 1 davetle sınırsız AI şansı yakala.</p>
+          <h3>AI Bot (.ai) &amp; Davet Sistemi</h3>
+          <p><code>.ai</code> ile sohbet et, davet sistemi ve <code>.davetlink</code> ile Discord destek sunucusuna 1 davetle sınırsız AI şansı yakala.</p>
         </div>
 
         <div class="feature-card">
@@ -995,7 +996,7 @@
       <div class="commands-cta-box">
         <h2>Tüm Discord Komutlarını Görüntüle</h2>
         <p style="color: var(--muted); max-width: 540px; margin: 0 auto 18px; font-size: 0.9rem;">
-          Yeni eklenen panel, otorol ve kanal kilitleme komutları dahil tüm komutları aç.
+          Yeni eklenen gelen-giden, hoşgeldin ve davet sistemi komutları dahil tüm komutları aç. BOTDAKİ BÜTÜN KOMUTLAR BEDAVADIR
         </p>
         <button type="button" class="btn btn-primary" id="toggleCommandsBtn">
           📜 Komutları Gör
@@ -1017,7 +1018,7 @@
             type="text"
             id="commandSearch"
             class="search-input"
-            placeholder="Komut ara (lock, otorol, öneripanel...)"
+            placeholder="Komut ara (gelen-giden, davet, lock, otorol...)"
           />
         </div>
 
@@ -1028,7 +1029,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>NivaNexus 2027</strong> • Discord Botu • Mobil &amp; Windows Uyumlu</div>
+      <div><strong>NivaNexus 2027</strong> • Discord Botu • Mobil &amp; Windows Uyumlu • BOTDAKİ BÜTÜN KOMUTLAR BEDAVADIR</div>
       <div style="display: flex; gap: 14px; flex-wrap: wrap;">
         <a href="https://nivanexus.vercel.app" style="color: var(--accent); text-decoration: none;">nivanexus.vercel.app</a>
         <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">Discord Destek Sunucusu</a>
@@ -1112,14 +1113,17 @@
     })();
 
     const KOMUTLAR = [
-      { cmd: '.öneripanel [#panelKanalı] [#hedefKanal]', desc: 'Öneri panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]', desc: 'Şikayet panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.destekpanel [#panelKanalı]', desc: 'Destek talebi panelini etiketlenen veya mevcut kanala kurar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.lock / .kilid', desc: 'Kanalda üyelerin mesaj yazmasını ve alt başlık açmasını kapatır.', cat: 'moderasyon', isNew: true },
-      { cmd: '.unlock / .kilitac', desc: 'Kilitli kanalın mesaj ve alt başlık izinlerini geri açar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.otorol üye @rol', desc: 'Discord sunucusuna katılan normal üyelere otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.otorol bot @rol', desc: 'Discord sunucusuna eklenen botlara otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: true },
-      { cmd: '.otorol kapat', desc: 'Sunucudaki üye ve bot otorol ayarlarını kapatır.', cat: 'moderasyon', isNew: true },
+      { cmd: '.gelen-giden kur [#kanal]', desc: 'Gelen-giden kanalını kurar; botta hoşgeldin ve davet sistemi aktiftir.', cat: 'moderasyon', isNew: true },
+      { cmd: '.gelen-giden kapat', desc: 'Sunucudaki gelen-giden kanalını ve sistemini kapatır.', cat: 'moderasyon', isNew: true },
+      { cmd: '.botsil [mesajID | son <sayı> | liste]', desc: 'Botun kendi gönderdiği mesajları siler veya listeler.', cat: 'moderasyon', isNew: true },
+      { cmd: '.öneripanel [#panelKanalı] [#hedefKanal]', desc: 'Öneri panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.şikayetpanel [#panelKanalı] [#hedefKanal]', desc: 'Şikayet panelini belirtilen veya mevcut Discord kanalına kurar; gelenleri seçilen yetkili kanala atar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.destekpanel [#panelKanalı]', desc: 'Destek talebi panelini etiketlenen veya mevcut kanala kurar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.lock / .kilid', desc: 'Kanalda üyelerin mesaj yazmasını ve alt başlık açmasını kapatır.', cat: 'moderasyon', isNew: false },
+      { cmd: '.unlock / .kilitac', desc: 'Kilitli kanalın mesaj ve alt başlık izinlerini geri açar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.otorol üye @rol', desc: 'Discord sunucusuna katılan normal üyelere otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.otorol bot @rol', desc: 'Discord sunucusuna eklenen botlara otomatik verilecek rolü ayarlar.', cat: 'moderasyon', isNew: false },
+      { cmd: '.otorol kapat', desc: 'Sunucudaki üye ve bot otorol ayarlarını kapatır.', cat: 'moderasyon', isNew: false },
 
       { cmd: '.ban @kişi [sebep]', desc: 'Üyeyi Discord sunucusundan yasaklar.', cat: 'moderasyon', isNew: false },
       { cmd: '.kick @kişi [sebep]', desc: 'Üyeyi Discord sunucusundan atar.', cat: 'moderasyon', isNew: false },
@@ -1135,9 +1139,9 @@
       { cmd: '.dm @kişi/herkes <mesaj>', desc: 'Kişiye veya sunucudaki herkese özel mesaj gönderir.', cat: 'moderasyon', isNew: false },
 
       { cmd: '.ai <mesaj>', desc: 'Yapay zekâ ile sohbet eder.', cat: 'genel', isNew: false },
-      { cmd: '.davet [@kişi]', desc: 'Kişinin Discord sunucusundaki davet sayısını gösterir.', cat: 'genel', isNew: false },
-      { cmd: '.davetlist', desc: 'En çok davet yapan üyeleri sıralar.', cat: 'genel', isNew: false },
-      { cmd: '.davetlink', desc: 'Discord destek sunucusuna 1 davetle sınırsız AI için özel link üretir.', cat: 'genel', isNew: false },
+      { cmd: '.davet [@kişi]', desc: 'Davet sistemi kapsamında kişinin Discord sunucusundaki davet sayısını gösterir.', cat: 'genel', isNew: false },
+      { cmd: '.davetlist', desc: 'Davet sistemi sıralamasında en çok davet yapan üyeleri listeler.', cat: 'genel', isNew: false },
+      { cmd: '.davetlink', desc: 'Davet sistemi ve destek sunucusuna 1 davetle sınırsız AI için özel link üretir.', cat: 'genel', isNew: false },
       { cmd: '.cekilis <süre> <kazanan> [davetŞartı] <ödül>', desc: 'Davet şartlı veya normal çekiliş başlatır.', cat: 'genel', isNew: false },
       { cmd: '.afk [sebep]', desc: 'AFK moduna geçer.', cat: 'genel', isNew: false },
       { cmd: '.pp [@kişi] / .banner [@kişi]', desc: 'Discord avatar veya banner gösterir.', cat: 'genel', isNew: false },
