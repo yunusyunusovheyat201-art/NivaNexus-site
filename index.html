@@ -786,6 +786,18 @@
       overflow-wrap: anywhere;
     }
 
+    .cmd-snippet {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(3, 7, 17, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     .copy-btn {
       align-self: flex-start;
       min-height: 36px;
@@ -942,7 +954,6 @@
       gap: 12px;
     }
 
-    /* Tablet & Küçük Ekranlar (<= 1024px) */
     @media (max-width: 1024px) {
       .hero {
         grid-template-columns: 1fr;
@@ -961,7 +972,6 @@
       }
     }
 
-    /* Mobil Cihazlar (<= 640px) */
     @media (max-width: 640px) {
       .container {
         width: min(1180px, 100% - 20px);
@@ -1257,7 +1267,7 @@
             type="text"
             id="commandSearch"
             class="search-input"
-            placeholder="Komut ara (gelen-giden, davet, lock, otorol...)"
+            placeholder="Komut ara (gelen-giden, davet, lock, otorol, sitemap...)"
           />
         </div>
 
@@ -1404,6 +1414,14 @@
       }
     });
 
+    const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nivanexus.vercel.app/</loc>
+    <priority>1.0</priority>
+  </url>
+</urlset>`;
+
     const KOMUTLAR = [
       { cmd: '.gelen-giden kur [#kanal]', desc: 'Gelen-giden kanalını kurar; botta hoşgeldin ve davet sistemi aktiftir.', cat: 'moderasyon', isNew: true },
       { cmd: '.gelen-giden kapat', desc: 'Sunucudaki gelen-giden kanalını ve sistemini kapatır.', cat: 'moderasyon', isNew: true },
@@ -1450,7 +1468,15 @@
       { cmd: '.hizmetler', desc: 'Botun aktif olduğu Discord sunucu sayısını ve en büyük sunucuyu gösterir.', cat: 'hizmet', isNew: false },
       { cmd: '.hizmetlersw', desc: 'Botun bulunduğu sunucuları listeler.', cat: 'hizmet', isNew: false },
       { cmd: '.aktiflik', desc: 'Canlı aktiflik ve ping durumunu gösterir.', cat: 'hizmet', isNew: false },
-      { cmd: '.botekle', desc: 'Discord bot davet ve destek bağlantılarını paylaşır.', cat: 'hizmet', isNew: false }
+      { cmd: '.botekle', desc: 'Discord bot davet ve destek bağlantılarını paylaşır.', cat: 'hizmet', isNew: false },
+      {
+        cmd: 'sitemap.xml',
+        desc: 'Google arama dizini için NivaNexus URL ve öncelik XML haritası.',
+        cat: 'hizmet',
+        isNew: true,
+        copyValue: SITEMAP_XML,
+        snippet: SITEMAP_XML
+      }
     ];
 
     const commandsGrid = document.getElementById('commandsGrid');
@@ -1467,6 +1493,14 @@
       hizmet: 'Hizmet'
     };
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function komutlariRenderEt() {
       const filtrelenen = KOMUTLAR.filter((item) => {
         const kategoriUygun =
@@ -1476,7 +1510,8 @@
         const aramaUygun =
           !aramaMetni ||
           item.cmd.toLowerCase().includes(aramaMetni) ||
-          item.desc.toLowerCase().includes(aramaMetni);
+          item.desc.toLowerCase().includes(aramaMetni) ||
+          (item.snippet && item.snippet.toLowerCase().includes(aramaMetni));
         return kategoriUygun && aramaUygun;
       });
 
@@ -1488,18 +1523,23 @@
 
       commandsGrid.innerHTML = filtrelenen
         .map((item) => {
-          const kopyaMetni = encodeURIComponent(item.cmd);
+          const kopyaHedef = item.copyValue || item.cmd;
+          const kopyaMetni = encodeURIComponent(kopyaHedef);
+          const snippetHtml = item.snippet
+            ? `<pre class="cmd-snippet">${escapeHtml(item.snippet)}</pre>`
+            : '';
           return `
             <div class="cmd-card">
               <div class="cmd-top">
-                <code class="cmd-code">${item.cmd}</code>
+                <code class="cmd-code">${escapeHtml(item.cmd)}</code>
                 <div class="cmd-badges">
                   ${item.isNew ? '<span class="badge-new">Yeni</span>' : ''}
                   <span class="badge-cat">${kategoriAdlari[item.cat] || item.cat}</span>
                 </div>
               </div>
-              <p class="cmd-desc">${item.desc}</p>
-              <button type="button" class="copy-btn" data-copy="${kopyaMetni}">📋 Komutu Kopyala</button>
+              <p class="cmd-desc">${escapeHtml(item.desc)}</p>
+              ${snippetHtml}
+              <button type="button" class="copy-btn" data-copy="${kopyaMetni}">📋 ${item.snippet ? 'XML Kopyala' : 'Komutu Kopyala'}</button>
             </div>
           `;
         })
