@@ -2,16 +2,16 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="9_9OdWLNh9qVNb7s9UIO_buCus7gb3KljatQegI3_LM" />
-  <title>NivaNexus 2027 • Discord Moderasyon, AI, Otorol ve Eğlence Botu</title>
+  <title>NivaNexus • Discord Moderator Bot, Yapay Zeka Bot, AI Bot &amp; Invite Bot</title>
   <meta
     name="description"
-    content="NivaNexus 2027 Discord botu: moderasyon komutları, .ai yapay zekâ sohbeti, üye ve bot ayrı otorol, kanal kilitleme (.lock) ve eğlence sistemleri."
+    content="NivaNexus Discord botu: Discord Moderator Bot, Yapay Zeka Bot, AI Bot ve Invite Bot özellikleri ile moderasyon, otorol, kanal kilitleme ve eğlence sistemleri."
   />
   <meta
     name="keywords"
-    content="nivanexus, discord bot, discord moderasyon bot, ai bot, otorol, eğlence bot, discord botu 2027"
+    content="Discord Moderator Bot, Yapay Zeka Bot, AI Bot, Invite Bot, NivaNexus"
   />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://nivanexus.vercel.app/" />
@@ -25,32 +25,38 @@
   <style>
     :root {
       --bg: #050915;
-      --surface: rgba(12, 20, 40, 0.84);
-      --surface-elevated: rgba(18, 30, 58, 0.92);
-      --surface-soft: rgba(15, 25, 48, 0.72);
+      --surface: rgba(12, 20, 40, 0.86);
+      --surface-elevated: rgba(18, 30, 58, 0.94);
+      --surface-soft: rgba(15, 25, 48, 0.76);
       --border: rgba(125, 211, 252, 0.16);
       --border-strong: rgba(56, 189, 248, 0.42);
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-2: #0284c7;
-      --violet: #818cf8;
       --text: #f8fafc;
       --muted: #94a3b8;
       --success: #10b981;
       --danger: #f43f5e;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html,
-    body {
+    html {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
@@ -60,8 +66,13 @@
       font-size: clamp(14.5px, 1vw, 16px);
       line-height: 1.6;
       min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
     }
 
     .winter-bg {
@@ -69,7 +80,7 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      overflow: hidden;
+      overflow: clip;
       background:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
         radial-gradient(circle at 85% 16%, rgba(129, 140, 248, 0.14), transparent 42%),
@@ -98,14 +109,17 @@
     .container {
       width: min(1180px, 100% - 32px);
       margin: 0 auto;
+      min-width: 0;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(5, 10, 22, 0.84);
+      padding-top: var(--safe-top);
+      background: rgba(5, 10, 22, 0.88);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -114,20 +128,22 @@
       align-items: center;
       justify-content: space-between;
       min-height: 68px;
-      gap: 12px;
+      gap: 10px;
       padding: 8px 0;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
-      font-size: clamp(1.02rem, 1.7vw, 1.25rem);
+      font-size: clamp(0.98rem, 1.6vw, 1.25rem);
       letter-spacing: -0.025em;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand-logo-wrap {
@@ -140,6 +156,7 @@
       place-items: center;
       border: 1px solid var(--border-strong);
       overflow: hidden;
+      flex-shrink: 0;
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
     }
 
@@ -157,6 +174,7 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--border-strong);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -176,10 +194,11 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.86rem;
-      padding: 7px 13px;
+      padding: 8px 13px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .nav-tab:hover,
@@ -193,6 +212,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -200,6 +220,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+      min-height: 42px;
       padding: 10px 16px;
       border-radius: 12px;
       font-weight: 700;
@@ -209,6 +230,7 @@
       border: 1px solid transparent;
       transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       white-space: nowrap;
+      max-width: 100%;
     }
 
     .btn:hover {
@@ -246,13 +268,14 @@
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      width: 40px;
-      height: 40px;
+      border-radius: 11px;
+      width: 42px;
+      height: 42px;
       font-size: 1.15rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .mobile-drawer {
@@ -275,12 +298,14 @@
 
     main {
       flex: 1;
-      padding: clamp(24px, 4vw, 44px) 0 24px;
+      padding: clamp(22px, 3.8vw, 44px) 0 24px;
+      min-width: 0;
     }
 
     .page-view {
       display: none;
       animation: pageFade 0.24s ease;
+      min-width: 0;
     }
 
     .page-view.active {
@@ -304,46 +329,61 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 24px;
-      padding: 18px 22px;
+      margin-bottom: 22px;
+      padding: 18px 20px;
       border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
+      min-width: 0;
+    }
+
+    .page-banner > div {
+      min-width: 0;
+      flex: 1 1 260px;
     }
 
     .page-banner h1,
     .page-banner h2 {
-      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+      font-size: clamp(1.25rem, 2.3vw, 1.88rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
 
     .page-banner p {
       color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 3px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
     }
 
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
-      gap: clamp(22px, 3.6vw, 44px);
+      gap: clamp(20px, 3.5vw, 44px);
+      min-width: 0;
+    }
+
+    .hero > div {
+      min-width: 0;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 6px 13px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       margin-bottom: 16px;
+      max-width: 100%;
     }
 
     .pulse-dot {
@@ -352,14 +392,16 @@
       border-radius: 50%;
       background: var(--success);
       box-shadow: 0 0 10px var(--success);
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(1.65rem, 3.8vw, 3.15rem);
+      font-size: clamp(1.55rem, 3.6vw, 3.05rem);
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
       margin-bottom: 14px;
+      overflow-wrap: anywhere;
     }
 
     .gradient-text {
@@ -370,23 +412,33 @@
 
     .hero p {
       color: var(--muted);
-      font-size: clamp(0.92rem, 1.2vw, 1.04rem);
-      max-width: 580px;
-      margin-bottom: 22px;
+      font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+      max-width: 590px;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p code {
+      color: #bae6fd;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      max-width: 580px;
+      max-width: 590px;
     }
 
     .stat-box {
@@ -395,33 +447,37 @@
       backdrop-filter: blur(10px);
       border-radius: 15px;
       padding: 13px 14px;
+      min-width: 0;
     }
 
     .stat-box strong {
       display: block;
-      font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+      font-size: clamp(0.9rem, 1.25vw, 1.06rem);
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 2px;
+      overflow-wrap: anywhere;
     }
 
     .stat-box span {
       font-size: 0.78rem;
       color: var(--muted);
+      display: block;
     }
 
     .bot-showcase {
       background: linear-gradient(160deg, rgba(16, 27, 54, 0.92), rgba(9, 15, 31, 0.94));
       border: 1px solid var(--border-strong);
       border-radius: 24px;
-      padding: clamp(20px, 3vw, 30px);
+      padding: clamp(18px, 3vw, 28px);
       text-align: center;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .bot-avatar-frame {
-      width: clamp(112px, 19vw, 152px);
-      height: clamp(112px, 19vw, 152px);
+      width: clamp(108px, 18vw, 148px);
+      height: clamp(108px, 18vw, 148px);
       margin: 0 auto 14px;
       border-radius: 24px;
       background: #ffffff;
@@ -463,27 +519,28 @@
     }
 
     .bot-showcase h3 {
-      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-size: clamp(1.15rem, 1.8vw, 1.38rem);
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .bot-showcase p {
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 16px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
     }
 
     .mini-terminal {
       background: rgba(3, 7, 17, 0.92);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       text-align: left;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.72rem, 1vw, 0.8rem);
+      font-size: clamp(0.7rem, 0.95vw, 0.79rem);
       color: #cbd5e1;
       overflow-x: auto;
+      max-width: 100%;
     }
 
     .mini-terminal .line {
@@ -504,7 +561,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
 
     .quick-card {
@@ -516,6 +573,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -547,6 +605,7 @@
       backdrop-filter: blur(10px);
       border-radius: 18px;
       padding: 20px;
+      min-width: 0;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -576,6 +635,7 @@
     .feature-card p {
       color: var(--muted);
       font-size: 0.86rem;
+      overflow-wrap: anywhere;
     }
 
     .feature-card code {
@@ -592,8 +652,9 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
       border-radius: 22px;
-      padding: clamp(16px, 2.5vw, 26px);
+      padding: clamp(14px, 2.5vw, 26px);
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .commands-toolbar {
@@ -609,18 +670,21 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
+      max-width: 100%;
     }
 
     .tab-btn {
       background: var(--surface-soft);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      min-height: 36px;
+      padding: 7px 12px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       cursor: pointer;
       transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
     .tab-btn.active,
@@ -631,12 +695,15 @@
     }
 
     .search-input {
-      background: rgba(4, 8, 18, 0.85);
+      background: rgba(4, 8, 18, 0.88);
       border: 1px solid var(--border);
       color: var(--text);
+      min-height: 42px;
       padding: 10px 14px;
       border-radius: 10px;
-      flex: 1 1 240px;
+      flex: 1 1 220px;
+      min-width: 0;
+      max-width: 100%;
       font-size: 0.88rem;
       outline: none;
     }
@@ -655,7 +722,7 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -673,18 +740,20 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .cmd-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent);
-      background: rgba(4, 7, 17, 0.82);
+      background: rgba(4, 7, 17, 0.85);
       padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
     }
 
     .cmd-badges {
@@ -713,17 +782,19 @@
 
     .cmd-desc {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
     }
 
     .copy-btn {
       align-self: flex-start;
+      min-height: 36px;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid var(--border);
       color: #e2e8f0;
       font-size: 0.76rem;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
       transition: border-color 0.16s ease, background-color 0.16s ease;
@@ -741,8 +812,9 @@
       border: 1px solid rgba(244, 63, 94, 0.35);
       backdrop-filter: blur(14px);
       border-radius: 22px;
-      padding: clamp(20px, 3vw, 28px);
+      padding: clamp(18px, 3vw, 28px);
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .form-group {
@@ -759,11 +831,12 @@
 
     .form-input {
       width: 100%;
+      min-height: 42px;
       background: rgba(6, 12, 24, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 10px 13px;
       font-size: 0.9rem;
       outline: none;
     }
@@ -774,6 +847,7 @@
 
     .submit-btn {
       width: 100%;
+      min-height: 44px;
       background: linear-gradient(135deg, #fb7185, #e11d48);
       color: #fff;
       border: none;
@@ -796,6 +870,7 @@
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 12px 14px;
+      min-width: 0;
     }
 
     .admin-metric-label {
@@ -808,6 +883,7 @@
       font-weight: 800;
       color: var(--accent);
       margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     .log-list {
@@ -828,6 +904,7 @@
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 0.78rem;
+      overflow-wrap: anywhere;
     }
 
     .admin-actions {
@@ -837,6 +914,7 @@
     }
 
     .secondary-action {
+      min-height: 38px;
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       border: 1px solid var(--border);
@@ -849,11 +927,11 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 22px 0;
+      padding: 20px 0 calc(20px + var(--safe-bottom));
       margin-top: 32px;
       color: var(--muted);
       font-size: 0.84rem;
-      background: rgba(5, 10, 22, 0.65);
+      background: rgba(5, 10, 22, 0.72);
     }
 
     .footer-inner {
@@ -864,9 +942,11 @@
       gap: 12px;
     }
 
-    @media (max-width: 960px) {
+    /* Tablet & Küçük Ekranlar (<= 1024px) */
+    @media (max-width: 1024px) {
       .hero {
         grid-template-columns: 1fr;
+        gap: 24px;
       }
       .features-grid,
       .quick-pages-grid {
@@ -881,9 +961,17 @@
       }
     }
 
+    /* Mobil Cihazlar (<= 640px) */
     @media (max-width: 640px) {
       .container {
-        width: min(1180px, 100% - 22px);
+        width: min(1180px, 100% - 20px);
+      }
+      .nav-inner {
+        min-height: 60px;
+      }
+      .brand-logo-wrap {
+        width: 34px;
+        height: 34px;
       }
       .features-grid,
       .quick-pages-grid,
@@ -895,8 +983,18 @@
         grid-template-columns: 1fr;
         max-width: 100%;
       }
-      .hero-buttons .btn {
+      .hero-buttons .btn,
+      .page-banner .btn {
         width: 100%;
+      }
+      .page-banner {
+        padding: 15px;
+        border-radius: 16px;
+      }
+      .bot-showcase,
+      .commands-panel,
+      .admin-card {
+        border-radius: 18px;
       }
     }
   </style>
@@ -910,7 +1008,7 @@
         <div class="brand-logo-wrap">
           <img
             src="./logo.png"
-            alt="NivaNexus 2027 Discord Bot Logosu"
+            alt="NivaNexus Discord Bot Logosu"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2272%22 font-size=%2268%22 font-weight=%22bold%22 font-family=%22Arial%22 text-anchor=%22middle%22 fill=%22%230a192f%22>N</text></svg>';"
           />
         </div>
@@ -964,17 +1062,17 @@
         <div>
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            <span>2027 Yeni Yıl Sürümü • Tüm Komutlar Ücretsiz • Önek: .</span>
+            <span>NivaNexus • Discord Moderator Bot, Yapay Zeka Bot, AI Bot &amp; Invite Bot • Önek: .</span>
           </div>
 
           <h1>
-            <span class="gradient-text">NivaNexus 2027</span> ile Discord Sunucunu Akıllıca Yönet.
+            <span class="gradient-text">NivaNexus</span> Discord Moderator Bot, Yapay Zeka Bot, AI Bot ve Invite Bot.
           </h1>
 
           <p>
             Öneri ve şikayet panelleri, destek biletleri, hoşgeldin ve davet takibi, kanal kilitleme
             (<code>.lock</code>), üye ve bot otorol sistemi ile yapay zekâ (<code>.ai</code>) tek botta.
-            Mobil ve bilgisayarda akıcı çalışır; bottaki tüm komutlar ücretsizdir.
+            Telefon, tablet ve bilgisayarda akıcı çalışır; bottaki tüm komutlar ücretsizdir.
           </p>
 
           <div class="hero-buttons">
@@ -998,16 +1096,16 @@
 
           <div class="hero-stats">
             <div class="stat-box">
-              <strong>Moderasyon &amp; AI</strong>
-              <span>Hızlı Koruma ve Yanıt</span>
+              <strong>Discord Moderator Bot</strong>
+              <span>Koruma ve Panel Sistemleri</span>
             </div>
             <div class="stat-box">
-              <strong>Otorol &amp; Davet</strong>
-              <span>Otomatik Rol ve Takip</span>
+              <strong>Yapay Zeka &amp; AI Bot</strong>
+              <span>Hızlı Sohbet ve Yanıt</span>
             </div>
             <div class="stat-box">
-              <strong>Eğlence &amp; Çekiliş</strong>
-              <span>Sayı Oyunu ve Etkinlik</span>
+              <strong>Invite Bot &amp; Otorol</strong>
+              <span>Davet Takibi ve Rol</span>
             </div>
           </div>
         </div>
@@ -1021,9 +1119,9 @@
             />
           </div>
 
-          <div class="verified-badge">⚡ NivaNexus 2027 • Aktif Bot</div>
+          <div class="verified-badge">⚡ NivaNexus • Aktif Bot</div>
           <h3>NivaNexus</h3>
-          <p>Panel • Hoşgeldin &amp; Davet • Otorol • Kanal Kilidi • AI</p>
+          <p>Discord Moderator Bot • Yapay Zeka Bot • AI Bot • Invite Bot</p>
 
           <div class="mini-terminal">
             <div class="line"><span class="cmd-accent">.gelen-giden</span> kur #kanal &nbsp;|&nbsp; <span class="cmd-accent">.gelen-giden</span> kapat</div>
@@ -1066,7 +1164,7 @@
       <div class="page-banner">
         <div>
           <h1>⚡ Özellikler Sayfası</h1>
-          <p>NivaNexus 2027'nin sunduğu temel sistemler • Bottaki tüm komutlar ücretsizdir.</p>
+          <p>NivaNexus'un sunduğu temel sistemler • Bottaki tüm komutlar ücretsizdir.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-glass" data-page="ana">← Ana Sayfa</button>
@@ -1077,7 +1175,7 @@
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">👋</div>
-          <h3>Hoşgeldin &amp; Davet Sistemi</h3>
+          <h3>Hoşgeldin &amp; Invite Bot Sistemi</h3>
           <p>
             <code>.gelen-giden kur #kanal</code> komutuyla karşılama ve ayrılış mesajlarını ayarlayabilir;
             <code>.davet</code>, <code>.davetlist</code> ve <code>.davetlink</code> ile davetleri takip edebilirsin.
@@ -1113,7 +1211,7 @@
 
         <div class="feature-card">
           <div class="feature-icon">🤖</div>
-          <h3>Yapay Zekâ Asistanı (.ai)</h3>
+          <h3>Yapay Zeka Bot &amp; AI Bot (.ai)</h3>
           <p>
             <code>.ai</code> komutuyla sorularını yanıtlar; <code>.davetlink</code> üzerinden destek sunucusuna
             1 davet tamamlayan kullanıcılara sınırsız AI erişimi sağlar.
@@ -1233,7 +1331,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>NivaNexus 2027</strong> • Mobil &amp; Masaüstü Uyumlu • Tüm Komutlar Ücretsizdir</div>
+      <div><strong>NivaNexus</strong> • Mobil, Tablet &amp; Masaüstü Uyumlu • Tüm Komutlar Ücretsizdir</div>
       <div style="display: flex; gap: 14px; flex-wrap: wrap;">
         <a href="https://nivanexus.vercel.app" style="color: var(--accent); text-decoration: none;">nivanexus.vercel.app</a>
         <a href="https://discord.gg/y7eXXWFmxb" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">
@@ -1247,7 +1345,7 @@
     (() => {
       const winterBg = document.getElementById('winterBg');
       if (!winterBg) return;
-      const count = window.innerWidth < 640 ? 14 : 24;
+      const count = window.innerWidth < 640 ? 12 : 22;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'flake';
